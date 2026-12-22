@@ -79,7 +79,7 @@ export class Board3D {
       this.env?.dispose(); this.bg?.dispose(); this.env = env; this.bg = tx; this.scene.background = tx; this.scene.environment = env; this.scene.environmentIntensity = name === 'club' || name === 'lounge' ? 1.25 : 0.75;
       this.scene.backgroundBlurriness = 0.02;
     });
-    this.sun.intensity = { club: 0.9, lounge: 1.1, livingroom: 1.7 }[name] ?? 2.3; this.sun.color.set({ club: '#d9c4ff', lounge: '#ffd9a8', livingroom: '#ffe3bd' }[name] || '#fff4e2');
+    this.sun.intensity = { club: 1.8, lounge: 2.4, livingroom: 2 }[name] ?? 2.3; this.sun.color.set({ club: '#d9c4ff', lounge: '#ffe4c4', livingroom: '#ffe3bd' }[name] || '#fff4e2');
   }
 
   deal(n, scene) {
