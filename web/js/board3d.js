@@ -107,7 +107,7 @@ export class Board3D {
       this.cards.forEach((c, i) => { const p = spot(i, this.n, g); c.g.position.set((p.x - (g.c - 1) / 2) * GAP, TH / 2, (p.y - (g.r - 1) / 2) * GAP); c.turn.rotation.z = c.wob; });
       this.buildTable(W + 0.9, H + 0.9);
       // The camera backs away until everything fits between the bars.
-      const rad = Math.PI / 180, tilt = (wide ? 46 : 58) * rad, top = cast ? (wide ? 0.42 : 0.5) : TOP, pts = [], v = new THREE.Vector3(), dir = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt));
+      const rad = Math.PI / 180, tilt = (wide ? 46 : 58) * rad, top = cast ? (wide ? 0.6 : 0.5) : TOP, pts = [], v = new THREE.Vector3(), dir = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt));
       for (const x of [-W / 2, W / 2]) for (const z of [-H / 2, H / 2]) pts.push([x, z]);
       let lo = 2, hi = 90, off = 0;
       const fits = (d) => { // with the best shift up or down for this distance
@@ -117,7 +117,7 @@ export class Board3D {
           a = 9; b = -9; x = 0; for (const [px, pz] of pts) { v.set(px, 0, pz).project(this.cam); a = Math.min(a, v.y); b = Math.max(b, v.y); x = Math.max(x, Math.abs(v.x)); }
           off += (((top - 0.9) / 2 - (a + b) / 2) * d * Math.tan((FOV * rad) / 2)) / Math.sin(tilt);
         }
-        return x < 0.95 && b - a < top + 0.9;
+        return x < (cast && w / h > 1.5 ? 0.76 : 0.95) && b - a < top + 0.9;
       };
       for (let k = 0; k < 16; k++) { const d = (lo + hi) / 2; if (fits(d)) hi = d; else lo = d; }
       fits(hi);
@@ -157,6 +157,17 @@ export class Board3D {
     const v = new THREE.Vector3(), z = -H / 2 - 0.75; let lo = 0.2, hi = this.eye.y * 1.2; const top = wide ? TOP - 0.03 : 0.7;
     for (let k = 0; k < 18; k++) { const s = (lo + hi) / 2; v.set(0, s * 0.66, z - s * 0.26).project(this.cam); if (v.y < top) lo = s; else hi = s; }
     const half = Math.abs(v.set(0, 0, z).applyMatrix4(this.cam.matrixWorldInverse).z) * Math.tan((FOV * Math.PI) / 360) * this.cam.aspect, tall = Math.min(lo, (half * 1.5) / Math.max(1, n));
+    // On wide screens there is more room beside the table, left and right in turn.
+    if (wide && n) {
+      const zs = n > 2 ? H * 0.28 : H * 0.12, edge = W / 2 + 0.55, dep = Math.abs(v.set(0, 0, zs).applyMatrix4(this.cam.matrixWorldInverse).z) * Math.tan((FOV * Math.PI) / 360), free = dep * this.cam.aspect * 0.97 - edge, big = Math.min(free * 1.95, dep * 1.25);
+      if (big > tall) {
+        list.forEach((a, i) => {
+          const s = i % 2 ? 1 : -1, back = i > 1, size = back ? big * 0.8 : big, z1 = back ? -H * 0.42 : zs, x = s * (edge + Math.max(free / 2, size * 0.27));
+          a.group.scale.setScalar(size / (a.height || 3)); a.group.position.set(x, -size * 0.3, z1); a.group.rotation.set(-0.3, -s * 0.38, 0);
+        });
+        return;
+      }
+    }
     list.forEach((a, i) => {
       const sp = Math.min((half * 1.6) / Math.max(1, n), tall * 1.7), x = n === 1 ? (wide ? -half * 0.45 : 0) : (i - (n - 1) / 2) * sp;
       a.group.scale.setScalar(tall / (a.height || 3)); a.group.position.set(x, -tall * 0.34, z - tall * 0.26); a.group.rotation.set(-0.18, Math.atan2(-x, 9), 0);
