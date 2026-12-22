@@ -51,7 +51,7 @@ def sprites(name, out, only=None):
     lights()
     lo, hi = bounds(list(r.children_recursive))
     h = hi.z + .5
-    camera((0, -13, h * .5 + .35), (0, 0, h * .5 - .06), 36 * 13 / (h * 1.02) * (W / H if W > H else 1))
+    camera((0, -13, h * .5 + .35), (0, 0, h * .5 - .06), 36 * 13 / (h * 1.02) * (H / W if W > H else 1))
     os.makedirs(out + '/actors', exist_ok=True)
     tmp = tempfile.mkdtemp()
     for mood, fn in moods(name).items():
