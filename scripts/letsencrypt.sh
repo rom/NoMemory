@@ -99,7 +99,10 @@ cat <<MSG
 
 Certificate installed in $target. In /etc/nomemory/config.json set:
   "listen": "0.0.0.0", "port": 443, "hsts": true,
-  "tls-cert": "$target/fullchain.pem", "tls-key": "$target/privkey.pem",
-  "http-redirect-port": 80${webroot:+, "acme-webroot": "$webroot"}
+  "tls-cert": "$target/fullchain.pem", "tls-key": "$target/privkey.pem"${webroot:+,
+  "http-redirect-port": 80, "acme-webroot": "$webroot"}
 and allow CAP_NET_BIND_SERVICE in nomemory.service (see docs/INSTALL.md).
 MSG
+if [ -z "$webroot$plugin" ]; then
+  echo "Renewal needs port 80 to be free. To let the game answer on port 80, run this again with -w /var/www/acme."
+fi

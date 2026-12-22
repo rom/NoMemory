@@ -45,6 +45,9 @@ addEventListener('keydown', (e) => {
   if (fire(a, e)) e.preventDefault();
 });
 
+// After a click in the top bar the space bar belongs to the cards again.
+addEventListener('click', (e) => { if (e.detail) e.target.closest?.('.hud button')?.blur(); });
+
 // The launcher turns the gamepad into keys itself; alone we have to.
 let gamepadPress = false; const held = {};
 function poll() {

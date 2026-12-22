@@ -576,7 +576,7 @@ func (g *Game) Clock(elapsed float64) {
 
 func (g *Game) finish(reason string) {
 	g.Phase = PhaseOver
-	r := Result{Reason: reason}
+	r := Result{Reason: reason, Winners: []int{}}
 	if len(g.Players) == 1 {
 		r.Won = reason == "clear"
 		if r.Won {

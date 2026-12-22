@@ -232,7 +232,8 @@ export class Board3D {
 
   destroy() {
     this.stopped = true; this.ro.disconnect(); this.anims.forEach((a) => a.done()); this.anims.clear();
-    this.scene.traverse((o) => { if (o.isMesh && this.table.children.includes(o)) { o.geometry.dispose(); o.material.dispose(); } }); this.cards.forEach((c) => { c.face?.dispose(); c.front.dispose(); });
+    // Also the shared models: that frees this renderer's copy, the next one uploads its own.
+    this.scene.traverse((o) => { if (!o.geometry) return; o.geometry.dispose(); for (const m of [o.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); } }); this.cards.forEach((c) => { c.face?.dispose(); c.front.dispose(); });
     this.env?.dispose(); this.bg?.dispose(); this.backTex?.dispose(); this.backMat?.dispose(); this.sheet.dispose(); this.body.dispose(); this.r.dispose(); this.r.domElement.remove();
     this.r.forceContextLoss();
   }

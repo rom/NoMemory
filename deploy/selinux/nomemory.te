@@ -65,6 +65,11 @@ auth_read_passwd(nomemory_t)
 miscfiles_read_localization(nomemory_t)
 logging_send_syslog_msg(nomemory_t)
 
+# answers to Let's Encrypt (/var/www/acme)
+optional_policy(`
+	apache_read_sys_content(nomemory_t)
+')
+
 # explicitly never: running other programs, changing its own configuration
 neverallow nomemory_t { bin_t shell_exec_t nomemory_etc_t nomemory_cert_t nomemory_var_lib_t }:file { execute execute_no_trans };
 neverallow nomemory_t { nomemory_etc_t nomemory_cert_t nomemory_exec_t }:file { write append create unlink };

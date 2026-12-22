@@ -7,6 +7,7 @@ import (
 	"errors"
 	"math/big"
 	mrand "math/rand/v2"
+	"runtime/debug"
 	"slices"
 	"sync"
 	"time"
@@ -19,9 +20,10 @@ import (
 type client struct {
 	token   string
 	name    string
-	seat    int // online: the seat; otherwise -1 = every human
-	streams map[chan []byte]bool
-	lost    time.Time // when the last stream closed
+	seat    int                 // online: the seat; otherwise -1 = every human
+	streams map[chan []byte]int // numbered, so the oldest can be found
+	count   int                 // streams so far
+	lost    time.Time           // when the last stream closed
 }
 
 // room is one game with its clock and its listeners.
@@ -35,22 +37,23 @@ type room struct {
 	clients []*client // clients[0] is the host
 	bots    []string
 
-	g        *game.Game
-	round    int // counts games, so late timers and clients can tell them apart
-	timer    *time.Timer
-	timerSeq int
-	due      time.Time // when the timer fires
-	paused   time.Time
-	rest     time.Duration // time left on the timer when paused
-	started  time.Time
-	pausedMS time.Duration
-	sprint   time.Time // deadline of a sprint
-	turnEnds time.Time
-	claimed  map[int]bool // seats whose score was submitted
-	seq      int
-	touched  time.Time
-	closed   bool
-	over     bool // the result has been counted
+	g         *game.Game
+	round     int // counts games, so late timers and clients can tell them apart
+	timer     *time.Timer
+	timerSeq  int
+	due       time.Time // when the timer fires
+	paused    time.Time
+	phase     string // the timed phase (peek or show) that phaseEnds belongs to
+	phaseEnds time.Time
+	started   time.Time
+	pausedMS  time.Duration
+	sprint    time.Time // deadline of a sprint
+	turnEnds  time.Time
+	claimed   map[int]bool // seats whose score was submitted
+	seq       int
+	touched   time.Time
+	closed    bool
+	over      bool // the result has been counted
 }
 
 var errGone = errors.New("the game is gone")
@@ -161,6 +164,11 @@ func (r *room) view(c *client, events []game.Event) view {
 			at = r.paused
 		}
 		gv := &gameView{Phase: g.Phase, Turn: g.Turn, Scene: g.Opt.Scene, Cards: g.Cards(), Groups: g.Groups, Size: g.Size, Lives: g.Lives, Hints: g.Hints, Paused: !r.paused.IsZero(), Elapsed: ms(r.elapsed(now))}
+		if gv.Paused && g.Phase == game.PhasePeek { // no studying while the clock stands still
+			for i := range gv.Cards {
+				gv.Cards[i] = game.CardView{}
+			}
+		}
 		if !r.sprint.IsZero() {
 			gv.Left = ms(r.sprint.Sub(at))
 		}
@@ -233,6 +241,12 @@ func (r *room) after(d time.Duration, fn func()) {
 		if r.closed || r.timerSeq != seq {
 			return
 		}
+		defer func() { // a bug in one game must not end all the others
+			if e := recover(); e != nil {
+				r.srv.log.Error("game crashed", "err", e, "stack", string(debug.Stack()))
+				r.close()
+			}
+		}()
 		r.timer = nil
 		fn()
 	})
@@ -253,6 +267,9 @@ func (r *room) schedule() {
 	if g == nil || !r.paused.IsZero() || r.closed {
 		return
 	}
+	if r.online && !slices.ContainsFunc(r.clients, func(c *client) bool { return len(c.streams) > 0 }) {
+		return // goes on when somebody is back
+	}
 	now := time.Now()
 	wait := time.Duration(-1)
 	var fn func()
@@ -261,14 +278,23 @@ func (r *room) schedule() {
 			wait, fn = d, f
 		}
 	}
+	if g.Phase != r.phase { // a reconnect or a pause does not start the time over
+		r.phase = g.Phase
+		switch g.Phase {
+		case game.PhasePeek:
+			r.phaseEnds = now.Add(time.Duration(g.Diff.Peek)*time.Second + time.Duration(g.Groups)*60*time.Millisecond)
+		case game.PhaseShow:
+			r.phaseEnds = now.Add(time.Duration(g.Diff.Show) * time.Millisecond)
+		}
+	}
 	switch g.Phase {
 	case game.PhasePeek:
-		limit(time.Duration(g.Diff.Peek)*time.Second+time.Duration(g.Groups)*60*time.Millisecond, func() {
+		limit(max(0, r.phaseEnds.Sub(now)), func() {
 			g.EndPeek()
 			r.startClock()
 		})
 	case game.PhaseShow:
-		limit(time.Duration(g.Diff.Show)*time.Millisecond, func() { g.EndShow(); r.newTurn() })
+		limit(max(0, r.phaseEnds.Sub(now)), func() { g.EndShow(); r.newTurn() })
 	case game.PhasePlay:
 		if think, ok := g.BotTurn(); ok {
 			limit(time.Duration(think)*time.Millisecond, func() {
@@ -280,14 +306,21 @@ func (r *room) schedule() {
 					r.newTurn()
 				}
 			})
-		} else if !r.turnEnds.IsZero() {
-			d := r.turnEnds.Sub(now)
+		} else if r.online {
+			d := time.Duration(-1)
+			if !r.turnEnds.IsZero() {
+				d = max(0, r.turnEnds.Sub(now))
+			}
 			for _, c := range r.clients { // nobody waits long for a lost player
 				if c.seat == g.Turn && len(c.streams) == 0 && !c.lost.IsZero() {
-					d = min(d, max(0, 8*time.Second-now.Sub(c.lost)))
+					if q := max(time.Second, 8*time.Second-now.Sub(c.lost)); d < 0 || q < d {
+						d = q
+					}
 				}
 			}
-			limit(max(0, d), func() { g.Pass(); r.newTurn() })
+			if d >= 0 {
+				limit(d, func() { g.Pass(); r.newTurn() })
+			}
 		}
 	case game.PhaseOver:
 		return
@@ -362,9 +395,23 @@ func (r *room) start() error {
 	st.mu.Unlock()
 	r.round++
 	r.claimed = map[int]bool{}
-	r.paused, r.sprint, r.over = time.Time{}, time.Time{}, false
+	r.paused, r.sprint, r.over, r.phase = time.Time{}, time.Time{}, false, ""
 	r.startClock()
 	r.done()
+	return nil
+}
+
+// checkPlayers makes sure a local game has the players its mode needs.
+func checkPlayers(o game.Options) error {
+	humans := 0
+	for _, p := range o.Players {
+		if p.Bot == "" {
+			humans++
+		}
+	}
+	if o.Mode == "online" || len(o.Players) == 0 || (humans == 0) != (o.Mode == "demo") {
+		return errors.New("wrong players for this mode")
+	}
 	return nil
 }
 
@@ -451,6 +498,7 @@ func (r *room) act(a action) error {
 		}
 		d := time.Since(r.paused)
 		r.pausedMS += d
+		r.phaseEnds = r.phaseEnds.Add(d)
 		if !r.sprint.IsZero() {
 			r.sprint = r.sprint.Add(d)
 		}
@@ -462,6 +510,9 @@ func (r *room) act(a action) error {
 		if a.Options != nil && !r.online {
 			o := *a.Options
 			if err := o.Normalize(r.srv.catalog); err != nil {
+				return err
+			}
+			if err := checkPlayers(o); err != nil {
 				return err
 			}
 			r.opt = o
@@ -538,7 +589,7 @@ func (r *room) leave(c *client) {
 	for ch := range c.streams {
 		close(ch)
 	}
-	c.streams = map[chan []byte]bool{}
+	c.streams = map[chan []byte]int{}
 	if !r.online || len(r.clients) == 1 {
 		r.close()
 		return
@@ -561,7 +612,7 @@ func (r *room) close() {
 		for ch := range c.streams {
 			close(ch)
 		}
-		c.streams = map[chan []byte]bool{}
+		c.streams = map[chan []byte]int{}
 	}
 	r.srv.forget(r.id)
 }

@@ -21,7 +21,7 @@ export class Connection {
 
   open() {
     this.es = new EventSource(`api/rooms/${this.room}/events?token=${this.token}`);
-    this.es.onopen = () => this.onState?.('ok');
+    this.es.onopen = () => { this.tries = 0; this.onState?.('ok'); };
     this.es.onmessage = (e) => {
       const v = JSON.parse(e.data);
       if (v.seq < this.seq) return;
@@ -31,8 +31,17 @@ export class Connection {
     };
     this.es.onerror = () => {
       if (this.closed) return;
-      if (this.es.readyState === 2) { this.onState?.('gone'); this.close(); } else this.onState?.('lost');
+      if (this.es.readyState === 2) this.again(); else this.onState?.('lost');
     };
+  }
+
+  /** The server refused the stream: is the game gone, or is it only busy? */
+  async again() {
+    if (this.tries) this.onState?.('lost');
+    await new Promise((r) => setTimeout(r, Math.min(8000, 1000 * (this.tries || 0))));
+    this.tries = (this.tries || 0) + 1;
+    await this.act('here'); // closes the connection if the game is gone
+    if (!this.closed) this.open();
   }
 
   async act(what, more = {}) {

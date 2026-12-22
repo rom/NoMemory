@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/netip"
 	"path"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -272,17 +273,13 @@ func (s *Server) createRoom(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	humans := 0
-	for _, p := range o.Players {
-		if p.Bot == "" {
-			humans++
+	if !online {
+		if err := checkPlayers(o); err != nil {
+			fail(w, http.StatusBadRequest, err.Error())
+			return
 		}
 	}
-	if !online && (len(o.Players) == 0 || humans == 0 != (o.Mode == "demo")) {
-		fail(w, http.StatusBadRequest, "wrong players for this mode")
-		return
-	}
-	c := &client{token: token(), name: game.CleanName(in.Name), seat: -1, streams: map[chan []byte]bool{}, lost: time.Now()}
+	c := &client{token: token(), name: game.CleanName(in.Name), seat: -1, streams: map[chan []byte]int{}, lost: time.Now()}
 	rm := &room{srv: s, online: online, open: online && in.Open, opt: o, clients: []*client{c}, touched: time.Now()}
 	if online {
 		c.seat = -2
@@ -338,7 +335,7 @@ func (s *Server) joinRoom(w http.ResponseWriter, r *http.Request) {
 	case len(rm.clients)+len(rm.bots) >= game.MaxPlayers:
 		fail(w, http.StatusConflict, "full")
 	default:
-		c := &client{token: token(), name: game.CleanName(in.Name), seat: -2, streams: map[chan []byte]bool{}, lost: time.Now()}
+		c := &client{token: token(), name: game.CleanName(in.Name), seat: -2, streams: map[chan []byte]int{}, lost: time.Now()}
 		rm.clients = append(rm.clients, c)
 		rm.send(nil)
 		reply(w, map[string]string{"room": rm.id, "token": c.token})
@@ -409,13 +406,24 @@ func (s *Server) stream(w http.ResponseWriter, r *http.Request) {
 	ch := make(chan []byte, 64)
 	rm.mu.Lock()
 	c := rm.find(r.URL.Query().Get("token"))
-	if c == nil || rm.closed || len(c.streams) >= 4 {
+	if c == nil || rm.closed {
 		rm.mu.Unlock()
 		fail(w, http.StatusGone, errGone.Error())
 		return
 	}
 	wasOff := len(c.streams) == 0
-	c.streams[ch] = true
+	if len(c.streams) >= 4 { // most likely left over from a network that is gone
+		var old chan []byte
+		for o, n := range c.streams {
+			if old == nil || n < c.streams[old] {
+				old = o
+			}
+		}
+		delete(c.streams, old)
+		close(old)
+	}
+	c.count++
+	c.streams[ch] = c.count
 	first, _ := json.Marshal(rm.view(c, nil))
 	if wasOff && rm.online {
 		if rm.g != nil && rm.g.Phase != game.PhaseOver {
@@ -426,10 +434,8 @@ func (s *Server) stream(w http.ResponseWriter, r *http.Request) {
 	rm.mu.Unlock()
 	defer func() {
 		rm.mu.Lock()
-		if c.streams[ch] {
-			delete(c.streams, ch)
-		}
-		if len(c.streams) == 0 && !rm.closed {
+		delete(c.streams, ch)
+		if len(c.streams) == 0 && !rm.closed && slices.Contains(rm.clients, c) {
 			c.lost = time.Now()
 			if rm.online {
 				if rm.g != nil && rm.g.Phase != game.PhaseOver {
@@ -505,8 +511,14 @@ func (s *Server) sweep() {
 						last = c.lost
 					}
 				}
-				if time.Since(r.touched) > s.cfg.RoomIdle || !here && time.Since(last) > 2*time.Minute {
+				if time.Since(r.touched) > s.cfg.RoomIdle || !here && time.Since(last) > 5*time.Minute {
 					r.close()
+				} else if here && r.online { // who is gone for good must not keep the others waiting
+					for _, c := range slices.Clone(r.clients) {
+						if len(c.streams) == 0 && time.Since(c.lost) > 2*time.Minute {
+							r.leave(c)
+						}
+					}
 				}
 			}
 			r.mu.Unlock()

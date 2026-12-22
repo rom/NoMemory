@@ -1,7 +1,7 @@
 // The game screen: takes the server's states and events and plays them on a board.
 import { useEffect, useRef, useState } from '../vendor/preact-htm.js';
 import { html, Icon, Btn, IconBtn, Sprite, Face, Backdrop, Modal, Film, framed, exitToLauncher, time, NameInput } from './ui.js';
-import { t, pick, num, has } from './i18n.js';
+import { t, pick, num, has, count } from './i18n.js';
 import { settings, set, onSettings, setStars, calm } from './store.js';
 import { CAST, LINES } from './lines.js';
 import { api } from './net.js';
@@ -22,7 +22,8 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
   const latest = () => G.latest;
   const v = shown || first, g = v.game, online = v.online, solo = g.players.length === 1, demo = v.options.mode === 'demo';
   const mine = (w) => (w.you === -1 ? !w.game.players[w.game.turn].bot && !demo : w.game.turn === w.you);
-  const bots = g.players.filter((p) => p.bot).map((p) => p.bot), cast = bots.length ? bots : solo ? [HOST[g.scene]] : [];
+  const castOf = (g) => { const b = g.players.filter((p) => p.bot).map((p) => p.bot); return b.length ? b : g.players.length === 1 ? [HOST[g.scene]] : []; };
+  const cast = castOf(g);
 
   // --- characters
   const mood = (who, m, sec = 1.6) => { G.board?.mood(who, m, sec); setMoods((o) => ({ ...o, [who]: m })); clearTimeout(G['m' + who]); G['m' + who] = setTimeout(() => setMoods((o) => ({ ...o, [who]: G.thinking === who ? 'think' : 'idle' })), sec * 1000); };
@@ -39,13 +40,13 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
   const focus = (i, quiet) => { if (G.focus !== i && !quiet) sfx('move'); G.focus = i; G.board?.focus(i); };
   const place = (who, p) => { const el = bubbles.current?.querySelector(`[data-who="${who}"]`); if (el) { const w = el.offsetWidth / 2 + 12, b = host.current.getBoundingClientRect(); el.style.left = Math.min(innerWidth - w, Math.max(w, p.x)) + 'px'; el.style.top = Math.max(b.top + el.offsetHeight + 8, p.y) + 'px'; } };
   const build = async (three) => {
-    G.board?.destroy(); G.board = null; G.mounting = true;
+    G.board?.destroy(); G.board = null; const turn = G.build = (G.build || 0) + 1;
     let B = Board2D;
     if (three) { try { const m = await import('./board3d.js'); if (!m.can3D()) throw 0; B = m.Board3D; } catch (e) { console.warn('3D', e); flash(t('no3d'), '', 2600); set3d(false); set({ view: '2d' }); return; } }
-    if (G.dead) return;
+    if (G.dead || G.build !== turn) return;
     const w = G.shownRaw || latest();
     try { G.board = new B(host.current, { onPick: pick_, onFocus: focus, chip, bubble: place }); } catch (e) { console.warn('3D', e); flash(t('no3d'), '', 2600); set3d(false); set({ view: '2d' }); return; }
-    G.board.deal(w.game.cards.length, w.game.scene); G.board.cast?.(cast); G.mounting = false;
+    G.board.deal(w.game.cards.length, w.game.scene); G.board.cast?.(castOf(w.game));
     w.game.cards.forEach((c, i) => { if (c.s === 1 && c.f) G.board.show(i, c.f); else if (c.s === 2) G.board.gone(i); });
     G.disp = w.game.cards.map((c) => c.s); G.board.focus(G.focus); setReady(true); run();
   };
@@ -62,21 +63,21 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
   const run = async () => {
     if (G.running || !G.board) return; G.running = true;
     while (G.queue.length && G.board && !G.dead) {
-      const w = G.queue.shift(), fast = G.queue.length > 3;
-      if (w.round !== G.round) { G.round = w.round; G.combo = 0; setResult(null); setDialog(null); sfx('deal'); if (G.dealt) G.board.deal(w.game.cards.length, w.game.scene); G.dealt = true; G.disp = w.game.cards.map(() => 0); music(w.game.scene, w.options.level || (w.round * 7 + w.game.cards.length) % 97); if (w.game.phase !== 'peek') setTimeout(() => cast.length && say(cast[0], 'start'), 900); await sleep(Math.min(900, 250 + w.game.cards.length * 14)); }
+      const w = G.queue.shift(), fast = G.queue.length > 3, cast = castOf(w.game);
+      if (w.round !== G.round) { G.round = w.round; G.combo = 0; setResult(null); G.after = null; setFilm(null); if (!latest().game?.paused) setDialog(null); sfx('deal'); if (G.dealt) G.board.deal(w.game.cards.length, w.game.scene); G.dealt = true; G.disp = w.game.cards.map(() => 0); music(w.game.scene, w.options.level || (w.round * 7 + w.game.cards.length) % 97); if (w.game.phase !== 'peek') setTimeout(() => cast.length && say(cast[0], 'start'), 900); await sleep(Math.min(900, 250 + w.game.cards.length * 14)); }
       else if (!G.dealt) G.dealt = true;
       for (const e of w.events || []) { if (G.dead || !G.board) break; try { await play(e, w, fast); } catch (x) { console.error(x); } }
       if (w.emote) { sfx('emote'); const k = Math.random(); setEmotes((o) => ({ ...o, [w.emote.p]: { e: EMOTE[w.emote.e], k } })); setTimeout(() => setEmotes((o) => (o[w.emote.p]?.k === k ? { ...o, [w.emote.p]: null } : o)), 2600); }
       G.shownRaw = w; setShown(w);
       if (!G.queue.length && G.board) w.game.cards.forEach((c, i) => { if (G.disp[i] !== c.s) { G.disp[i] = c.s; if (c.s === 1) G.board.show(i, c.f); else if (c.s === 0) G.board.hide(i); else G.board.gone(i); } });
-      const p = w.game.players[w.game.turn]; G.thinking = w.game.phase === 'play' && p?.bot ? p.bot : null; for (const b of bots) { G.board?.rest?.(b, b === G.thinking ? 'think' : 'idle'); setMoods((o) => (o[b] === undefined || o[b] === 'idle' || o[b] === 'think' ? { ...o, [b]: b === G.thinking ? 'think' : 'idle' } : o)); }
+      const p = w.game.players[w.game.turn]; G.thinking = w.game.phase === 'play' && p?.bot ? p.bot : null; for (const b of cast) { G.board?.rest?.(b, b === G.thinking ? 'think' : 'idle'); setMoods((o) => (o[b] === undefined || o[b] === 'idle' || o[b] === 'think' ? { ...o, [b]: b === G.thinking ? 'think' : 'idle' } : o)); }
       if (w.game.result && G.over !== w.round) { G.over = w.round; await sleep(fast ? 0 : 900); finish(w); }
     }
     G.running = false;
   };
   const play = async (e, w, fast) => {
     e.to ??= 0; e.n ??= 0; // zeros are not sent
-    const b = G.board, p = w.game.players[e.p], who = p?.bot, name = p ? nameOf(p, e.p) : '', many = w.game.players.length > 1, human = p && !p.bot;
+    const b = G.board, p = w.game.players[e.p], who = p?.bot, name = p ? nameOf(p, e.p) : '', many = w.game.players.length > 1, cast = castOf(w.game), human = p && !p.bot;
     const talker = who || cast[0];
     switch (e.t) {
       case 'flip': sfx('flip'); e.c.forEach((i) => { G.disp[i] = 1; }); if (who) b.focus(e.c[0]); { const a = Promise.all(e.c.map((i, k) => b.show(i, e.f[k]))); if (!fast) await a; } break;
@@ -107,7 +108,7 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
   };
 
   const finish = async (w) => {
-    const r = w.game.result, ps = w.game.players, my = w.you, won = solo ? r.won : my >= 0 ? r.winners.includes(my) : r.winners.some((i) => !ps[i].bot);
+    const cast = castOf(w.game), old = () => G.dead || G.round !== w.round, r = w.game.result, ps = w.game.players, my = w.you, won = solo ? r.won : my >= 0 ? r.winners.includes(my) : r.winners.some((i) => !ps[i].bot);
     G.thinking = null; const level = w.options.level;
     if (level && r.stars) setStars(level, r.stars);
     if (demo) { sfx('win'); confetti(); r.winners.forEach((i) => ps[i].bot && say(ps[i].bot, 'win')); flash(t('wins', { name: nameOf(ps[r.winners[0]], r.winners[0]) }), 'hot', 3500); setTimeout(() => !G.dead && attract?.(), 5000); return; }
@@ -118,10 +119,10 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
     for (const [i, p] of ps.entries()) if (!p.bot && !p.left && (my < 0 || my === i) && p.score > 0 && (solo ? r.won || p.pairs > 0 : true)) {
       try { const s = await api('api/scores', { room: conn.room, token: conn.token, round: w.round, seat: i, name: p.name, score: p.score }); saves[i] = s.place; list = s.entries; } catch { /* the score is lost, the game was fun */ }
     }
-    if (G.dead) return;
-    const show = () => { setResult({ w, won, saves, list }); if (won) for (let i = 0; i < (r.stars || 0); i++) setTimeout(() => sfx('star', i), 500 + i * 350); };
+    if (old()) return;
+    const show = () => { if (old()) return; setResult({ w, won, saves, list }); if (won) for (let i = 0; i < (r.stars || 0); i++) setTimeout(() => sfx('star', i), 500 + i * 350); };
     const fin = level === meta.levels.length && won;
-    if (settings.films && !calm() && (fin || (level && meta.levels[level - 1].bots) || (!level && w.round % 3 === 1))) { await sleep(1100); if (!G.dead) { G.after = show; setFilm(fin ? 'finale' : won ? 'win' : 'lose'); } } else { await sleep(700); show(); }
+    if (settings.films && !calm() && (fin || (level && meta.levels[level - 1].bots) || (!level && w.round % 3 === 1))) { await sleep(1100); if (!old()) { G.after = show; setFilm(fin ? 'finale' : won ? 'win' : 'lose'); } } else { await sleep(700); show(); }
   };
 
   useEffect(() => {
@@ -160,7 +161,7 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
   const lead = Math.max(...g.players.map((p) => p.pairs));
   return html`<div class="game ${mode3d ? 'is3d' : ''} ${demo ? 'demo' : ''}">${!mode3d && html`<${Backdrop} scene=${g.scene}/>`}
     <header class="hud" ref=${hud}><${IconBtn} icon="pause" label=${t('pause')} onClick=${pause}/>
-      <div class="chips">${g.players.map((p, i) => html`<div key=${i} data-seat=${i} class="chip ${g.turn === i && g.phase !== 'over' && !solo ? 'turn' : ''} ${p.left ? 'left' : ''} ${p.off ? 'off' : ''}" style=${`--c:${p.bot ? CAST[p.bot].color : SEAT[i]}`}>${p.bot ? html`<${Face} who=${p.bot} mood=${moods[p.bot] || 'idle'}/>` : html`<span class="ava">${(nameOf(p, i) || '?')[0]}</span>`}<span class="cn"><b>${nameOf(p, i)}</b><small><i class="pairs ${p.pairs === lead && lead > 0 && !solo ? 'lead' : ''}">${p.pairs}</i> ${t('pairs').toLowerCase()} · <${Count} n=${p.score}/></small></span>${emotes[i] && html`<span class="emo" key=${emotes[i].k}>${emotes[i].e}</span>`}</div>`)}</div>
+      <div class="chips">${g.players.map((p, i) => html`<div key=${i} data-seat=${i} class="chip ${g.turn === i && g.phase !== 'over' && !solo ? 'turn' : ''} ${p.left ? 'left' : ''} ${p.off ? 'off' : ''}" style=${`--c:${p.bot ? CAST[p.bot].color : SEAT[i]}`}>${p.bot ? html`<${Face} who=${p.bot} mood=${moods[p.bot] || 'idle'}/>` : html`<span class="ava">${(nameOf(p, i) || '?')[0]}</span>`}<span class="cn"><b>${nameOf(p, i)}</b><small><i class="pairs ${p.pairs === lead && lead > 0 && !solo ? 'lead' : ''}">${p.pairs}</i> ${count(p.pairs, 'pairs')} · <${Count} n=${p.score}/></small></span>${emotes[i] && html`<span class="emo" key=${emotes[i].k}>${emotes[i].e}</span>`}</div>`)}</div>
       <div class="stats">${v.options.level && html`<span class="stat lvl">${t('level', { n: v.options.level })}</span>`}${g.lives >= 0 && v.options.rules.lives && html`<span class="stat ${g.lives < 4 ? 'low' : ''}"><${Icon} n="heart"/>${g.lives}</span>`}<${Clock} view=${view}/></div>
       <div class="tools">${!online && !demo && v.game.hints !== undefined && html`<button class="iconbtn" title=${t('hint')} aria-label=${t('hint')} onClick=${hint}><${Icon} n="hint"/><sup>${g.hints}</sup></button>`}<button class="iconbtn txt" title=${t('view')} aria-label=${t('view')} onClick=${() => { sfx('click'); set({ view: mode3d ? '2d' : '3d' }); }}>${mode3d ? '2D' : '3D'}</button><${Mute}/></div></header>
     <div class="table" ref=${host}></div>
@@ -209,7 +210,7 @@ function Result({ r, meta, conn, menu, change, map, next }) {
   const place = Math.min(...Object.values(saves).filter((x) => x > 0)), order = ps.map((p, i) => [p, i]).sort((a, b) => b[0].pairs - a[0].pairs || b[0].score - a[0].score), okLevel = level && (res.stars > 0);
   useEffect(() => onAction((a) => { if (a === 'pause') { menu(); return true; } return false; }), []);
   return html`<${Modal} kind="result ${won ? 'won' : 'lost'}"><div class="center"><h2>${title}</h2>${(solo || level) && html`<${Stars} n=${res.stars || 0}/>`}
-    <ol class="final">${order.map(([p, i], k) => html`<li key=${i} class=${win.includes(i) ? 'win' : ''} style=${`--c:${p.bot ? CAST[p.bot].color : SEAT[i]}`}>${p.bot ? html`<${Face} who=${p.bot} mood=${win.includes(i) ? 'happy' : 'sad'}/>` : html`<span class="ava">${nameOf(p, i)[0]}</span>`}<b>${nameOf(p, i)}</b><small>${p.pairs} ${t('pairs').toLowerCase()} · ${p.misses} ${t('misses').toLowerCase()}${p.best > 1 ? ` · ${t('beststreak').toLowerCase()} ${p.best}` : ''}</small><strong>${num(p.score)}</strong></li>`)}</ol>
+    <ol class="final">${order.map(([p, i], k) => html`<li key=${i} class=${win.includes(i) ? 'win' : ''} style=${`--c:${p.bot ? CAST[p.bot].color : SEAT[i]}`}>${p.bot ? html`<${Face} who=${p.bot} mood=${win.includes(i) ? 'happy' : 'sad'}/>` : html`<span class="ava">${nameOf(p, i)[0]}</span>`}<b>${nameOf(p, i)}</b><small>${p.pairs} ${count(p.pairs, 'pairs')} · ${p.misses} ${count(p.misses, 'misses')}${p.best > 1 ? ` · ${t('beststreak').toLowerCase()} ${p.best}` : ''}</small><strong>${num(p.score)}</strong></li>`)}</ol>
     <p class="facts">${time(g.elapsed)}${res.bonus > 0 ? ` · ${t('bonus')} +${num(res.bonus)}` : ''}</p>
     ${Number.isFinite(place) ? html`<p class="placed">${t('place', { n: place })}</p>` : Object.keys(saves).length > 0 && html`<p class="note">${t('notop')}</p>`}
     <div class="stack">${level ? html`${okLevel && level < meta.levels.length && html`<${Btn} kind="big go" icon="play" onClick=${() => next(level + 1)}>${t('nextlevel')}<//>`}<${Btn} kind=${okLevel ? '' : 'big go'} onClick=${() => conn.act('again')}>${okLevel ? t('again') : t('retry')}<//><${Btn} kind="ghost" onClick=${map}>${t('tomap')}<//>`

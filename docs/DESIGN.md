@@ -58,7 +58,7 @@ flowchart LR
 
 ### Computer players
 
-A bot has a memory, not a copy of the table. Every card that is shown to everyone is noticed with some probability and forgotten with another. Then it plays like a person would: takes a pair it knows, otherwise turns an unknown card and looks for its partner in its memory. The six characters differ in these two numbers, in how often they mix up neighbouring cards, and in temper.
+A bot has a memory, not a copy of the table. Every card that is shown to everyone is noticed with some probability and forgotten with another. Then it plays like a person would: takes a pair it knows, otherwise turns an unknown card and looks for its partner in its memory. The six characters differ in these two numbers, in how often they mix up neighbouring cards, and in how long they think.
 
 ## The client
 
@@ -105,4 +105,4 @@ Every picture is a 3D model described in Python and rendered with Blender. Nothi
 make test
 ```
 
-The engine is tested by playing thousands of random games with every ruleset and checking that points, pairs and turns add up. The server tests play over real HTTP, also checking that hidden cards are never sent. The sandbox tests start a process and check that forbidden things fail.
+The engine is tested by playing every ruleset at every difficulty with one, two and four players, and checking that points, pairs and turns add up. The server tests play over real HTTP, also checking that hidden cards are never sent. The sandbox tests start a process and check that forbidden things fail.

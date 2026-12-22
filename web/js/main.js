@@ -18,7 +18,7 @@ function look() {
 
 function App({ meta }) {
   const [, redraw] = useState(0), [at, setAt] = useState({ name: 'title' }), [conn, setConn] = useState(null), [view, setView] = useState(null), [err, setErr] = useState(null), S = useRef({}).current;
-  S.at = at; S.conn = conn;
+  S.at = at; S.conn = conn; S.view = view;
   const go = (name, more = {}) => { if (name === 'demo') return demo(); setAt({ name, ...more }); };
   const problem = (e) => setErr(t({ 404: 'e_nogame', 409: e.message === 'full' ? 'e_full' : 'e_started', 503: 'e_busy' }[e.status] || 'e_net'));
 
@@ -45,7 +45,7 @@ function App({ meta }) {
     return false;
   }), []);
   useEffect(() => { // nobody there? The professionals show how it is done.
-    const id = setInterval(() => { const s = (Date.now() - lastInput) / 1000; if (meta.demoAfter > 0 && s > meta.demoAfter && S.at.name === 'title' && !document.hidden) demo(); }, 2000);
+    const id = setInterval(() => { const s = (Date.now() - lastInput) / 1000; const showing = S.at.name === 'play' && S.view?.options.mode === 'demo'; if ((meta.demoAfter > 0 || meta.kiosk) && s > (meta.demoAfter || 90) && (S.at.name === 'title' || (meta.kiosk && !showing)) && !document.hidden) demo(); }, 2000);
     const code = new URLSearchParams(location.search).get('join'), old = Connection.resume();
     (async () => {
       if (old && !code && (await attach(old, { name: 'title' }))) return;

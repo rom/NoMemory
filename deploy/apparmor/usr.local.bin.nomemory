@@ -5,7 +5,7 @@
 abi <abi/3.0>,
 include <tunables/global>
 
-profile nomemory /usr/local/bin/nomemory flags=(enforce) {
+profile nomemory /usr/local/bin/nomemory {
   include <abstractions/base>
   include <abstractions/nameservice>
 
@@ -27,6 +27,7 @@ profile nomemory /usr/local/bin/nomemory flags=(enforce) {
   owner /var/lib/nomemory/** rwk,
   owner /var/lib/private/nomemory/ rw,
   owner /var/lib/private/nomemory/** rwk,
+  /var/www/acme/** r,
   /etc/localtime r,
   /usr/share/zoneinfo/** r,
   /dev/null rw,

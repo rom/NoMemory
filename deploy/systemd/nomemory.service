@@ -12,7 +12,8 @@ Wants=network-online.target
 Type=simple
 ExecStartPre=/usr/local/bin/nomemory -config /etc/nomemory/config.json -check-config
 ExecStart=/usr/local/bin/nomemory -config /etc/nomemory/config.json
-ExecReload=/bin/kill -HUP $MAINPID
+# "+": outside the sandbox below, which forbids every other program
+ExecReload=+/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=3s
 TimeoutStopSec=10s

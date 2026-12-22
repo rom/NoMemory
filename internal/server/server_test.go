@@ -424,3 +424,93 @@ func TestTopListPlacesAndDamage(t *testing.T) {
 		t.Error("the damaged file must be kept")
 	}
 }
+
+func TestAgainNeedsTheSamePlayersAsANewGame(t *testing.T) {
+	r := start(t)
+	p := r.seat("/api/rooms", solo("A"))
+	r.clear(p)
+	for _, o := range []map[string]any{
+		{"mode": "solo", "difficulty": "supereasy", "preset": "classic", "series": "kids", "players": []any{}},
+		{"mode": "online", "difficulty": "supereasy", "preset": "classic", "series": "kids"},
+		{"mode": "demo", "difficulty": "supereasy", "preset": "classic", "series": "kids", "players": []any{map[string]any{"name": "A"}}},
+	} {
+		if c := p.act("again", map[string]any{"options": o}); c != 409 {
+			t.Fatalf("%v: %d", o, c)
+		}
+	}
+	if c := p.act("again", solo("A")); c != 204 {
+		t.Fatal(c)
+	}
+}
+
+func TestPauseInThePeekHidesTheCardsAndKeepsTheTime(t *testing.T) {
+	r := start(t)
+	p := r.seat("/api/rooms", solo("A"))
+	p.until("the peek", func(v view) bool { return v.Game.Phase == game.PhasePeek })
+	time.Sleep(1200 * time.Millisecond)
+	if c := p.act("pause", nil); c != 204 {
+		t.Fatal(c)
+	}
+	v := p.until("the pause", func(v view) bool { return v.Game.Paused })
+	for _, c := range v.Game.Cards {
+		if c.F != nil {
+			t.Fatal("cards can be studied while paused")
+		}
+	}
+	time.Sleep(300 * time.Millisecond)
+	if c := p.act("resume", nil); c != 204 {
+		t.Fatal(c)
+	}
+	w := p.until("the peek again", func(w view) bool { return !w.Game.Paused })
+	if w.Game.Cards[0].F == nil || w.Game.PhaseMS > v.Game.PhaseMS+50 || w.Game.PhaseMS < v.Game.PhaseMS-400 {
+		t.Fatalf("time left %d, before %d", w.Game.PhaseMS, v.Game.PhaseMS)
+	}
+}
+
+func TestLostPlayersDoNotSpin(t *testing.T) {
+	past := time.Now().Add(-9 * time.Second)
+	r := start(t)
+	a := r.seat("/api/rooms", map[string]any{"name": "A", "options": map[string]any{"mode": "online", "difficulty": "hard", "preset": "polite", "series": "kids"}})
+	a.until("the lobby", func(v view) bool { return v.Room != "" })
+	b := r.seat("/api/rooms/"+a.last.Room+"/join", map[string]any{"name": "B"})
+	a.until("two", func(v view) bool { return len(v.Lobby) == 2 })
+	if c := a.act("start", nil); c != 204 {
+		t.Fatal(c)
+	}
+	rm := r.s.room(a.last.Room)
+	b.until("the start", func(v view) bool { return v.Game != nil })
+	rm.mu.Lock()
+	for _, c := range rm.clients {
+		for ch := range c.streams {
+			close(ch)
+		}
+		c.streams, c.lost = map[chan []byte]int{}, past
+	}
+	rm.schedule()
+	seq := rm.seq
+	rm.mu.Unlock()
+	time.Sleep(300 * time.Millisecond)
+	rm.mu.Lock()
+	defer rm.mu.Unlock()
+	if rm.seq-seq > 4 {
+		t.Fatalf("%d changes with nobody there", rm.seq-seq)
+	}
+}
+
+func TestALostSoloGameHasAResult(t *testing.T) {
+	r := start(t)
+	o := solo("A")
+	o["options"].(map[string]any)["preset"] = "lives"
+	p := r.seat("/api/rooms", o)
+	p.until("the game", func(v view) bool { return v.Game != nil })
+	rm := r.s.room(p.last.Room)
+	rm.mu.Lock()
+	rm.g.EndPeek()
+	rm.g.TimeUp()
+	rm.done()
+	b, _ := json.Marshal(rm.view(rm.clients[0], nil))
+	rm.mu.Unlock()
+	if !strings.Contains(string(b), `"winners":[]`) {
+		t.Fatal(string(b))
+	}
+}
