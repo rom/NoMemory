@@ -1,0 +1,42 @@
+# AppArmor profile for NoMemory (Debian/Ubuntu/SUSE).
+# Adapted from github.com/rom/arcadelauncher (GPL-3.0).
+# Install:  sudo cp deploy/apparmor/usr.local.bin.nomemory /etc/apparmor.d/
+#           sudo apparmor_parser -r /etc/apparmor.d/usr.local.bin.nomemory
+abi <abi/3.0>,
+include <tunables/global>
+
+profile nomemory /usr/local/bin/nomemory {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+
+  capability net_bind_service,
+  capability setpcap,
+  capability setuid,
+  capability setgid,
+
+  network inet stream,
+  network inet6 stream,
+  signal (send, receive) peer=nomemory,
+
+  /usr/local/bin/nomemory mr,
+  /etc/nomemory/ r,
+  /etc/nomemory/** r,
+  /etc/letsencrypt/live/** r,
+  /etc/letsencrypt/archive/** r,
+  owner /var/lib/nomemory/ rw,
+  owner /var/lib/nomemory/** rwk,
+  owner /var/lib/private/nomemory/ rw,
+  owner /var/lib/private/nomemory/** rwk,
+  /var/www/acme/** r,
+  /etc/localtime r,
+  /usr/share/zoneinfo/** r,
+  /dev/null rw,
+  @{PROC}/sys/net/core/somaxconn r,
+  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size r,
+  owner @{PROC}/@{pid}/** r,
+
+  deny /** x,
+  deny ptrace,
+  deny mount,
+  deny @{PROC}/sys/kernel/** w,
+}

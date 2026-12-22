@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload the NoMemory TLS certificate
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl reload nomemory.service

@@ -1,0 +1,7 @@
+/usr/local/bin/nomemory                  --  gen_context(system_u:object_r:nomemory_exec_t,s0)
+/etc/nomemory(/.*)?                          gen_context(system_u:object_r:nomemory_etc_t,s0)
+/etc/nomemory/tls(/.*)?                      gen_context(system_u:object_r:nomemory_cert_t,s0)
+/var/lib/nomemory(/.*)?                      gen_context(system_u:object_r:nomemory_var_lib_t,s0)
+/var/lib/private/nomemory(/.*)?              gen_context(system_u:object_r:nomemory_var_lib_t,s0)
+/usr/lib/systemd/system/nomemory.*       --  gen_context(system_u:object_r:nomemory_unit_file_t,s0)
+/etc/systemd/system/nomemory.*           --  gen_context(system_u:object_r:nomemory_unit_file_t,s0)

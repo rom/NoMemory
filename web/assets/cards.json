@@ -1,0 +1,1914 @@
+{
+ "decks": [
+  {
+   "id": "critters",
+   "series": "kids",
+   "name": {
+    "en": "Critters",
+    "sv": "Kryp & kräk"
+   },
+   "light": "#fff0d2",
+   "dark": "#f0c27e"
+  },
+  {
+   "id": "fika",
+   "series": "kids",
+   "name": {
+    "en": "Fika",
+    "sv": "Fika"
+   },
+   "light": "#ffd3dc",
+   "dark": "#f58ca4"
+  },
+  {
+   "id": "toys",
+   "series": "kids",
+   "name": {
+    "en": "Toy box",
+    "sv": "Leksakslådan"
+   },
+   "light": "#bfe3ff",
+   "dark": "#5fa8ea"
+  },
+  {
+   "id": "garden",
+   "series": "kids",
+   "name": {
+    "en": "Garden",
+    "sv": "Trädgård"
+   },
+   "light": "#d6f2b0",
+   "dark": "#7cc05a"
+  },
+  {
+   "id": "club",
+   "series": "kids",
+   "name": {
+    "en": "Night club",
+    "sv": "Nattklubb"
+   },
+   "light": "#c9b2ff",
+   "dark": "#6a48c8"
+  },
+  {
+   "id": "beach",
+   "series": "kids",
+   "name": {
+    "en": "Beach",
+    "sv": "Stranden"
+   },
+   "light": "#b4f0ea",
+   "dark": "#37b7b8"
+  },
+  {
+   "id": "home",
+   "series": "kids",
+   "name": {
+    "en": "Living room",
+    "sv": "Vardagsrum"
+   },
+   "light": "#f3dfc4",
+   "dark": "#c99a6b"
+  },
+  {
+   "id": "sweden",
+   "series": "kids",
+   "name": {
+    "en": "Swedish stuff",
+    "sv": "Svenska grejer"
+   },
+   "light": "#ffe98a",
+   "dark": "#4a8fd6"
+  },
+  {
+   "id": "space",
+   "series": "kids",
+   "name": {
+    "en": "Outer space",
+    "sv": "Yttre rymden"
+   },
+   "light": "#8fa4e8",
+   "dark": "#2b2f6b"
+  },
+  {
+   "id": "cars",
+   "series": "grownup",
+   "name": {
+    "en": "Cars",
+    "sv": "Bilar"
+   },
+   "light": "#d9dde3",
+   "dark": "#7d8794"
+  },
+  {
+   "id": "bikes",
+   "series": "grownup",
+   "name": {
+    "en": "Two wheels",
+    "sv": "Två hjul"
+   },
+   "light": "#e4dfd6",
+   "dark": "#9a8c78"
+  },
+  {
+   "id": "clothes",
+   "series": "grownup",
+   "name": {
+    "en": "Wardrobe",
+    "sv": "Garderoben"
+   },
+   "light": "#eadfd8",
+   "dark": "#a88d80"
+  },
+  {
+   "id": "vehicles",
+   "series": "grownup",
+   "name": {
+    "en": "Vehicles",
+    "sv": "Fordon"
+   },
+   "light": "#d5e0ea",
+   "dark": "#6f8aa5"
+  },
+  {
+   "id": "sports",
+   "series": "grownup",
+   "name": {
+    "en": "Sports",
+    "sv": "Sport"
+   },
+   "light": "#d8e4da",
+   "dark": "#6f9079"
+  },
+  {
+   "id": "dining",
+   "series": "grownup",
+   "name": {
+    "en": "Food & drink",
+    "sv": "Mat & dryck"
+   },
+   "light": "#e6dccb",
+   "dark": "#8d7455"
+  },
+  {
+   "id": "pets",
+   "series": "grownup",
+   "name": {
+    "en": "Pets",
+    "sv": "Husdjur"
+   },
+   "light": "#e8e2d6",
+   "dark": "#a59a84"
+  },
+  {
+   "id": "work",
+   "series": "grownup",
+   "name": {
+    "en": "At work",
+    "sv": "På jobbet"
+   },
+   "light": "#dcdcd6",
+   "dark": "#84847a"
+  },
+  {
+   "id": "tech",
+   "series": "grownup",
+   "name": {
+    "en": "Computers & phones",
+    "sv": "Datorer & telefoner"
+   },
+   "light": "#d2d7e0",
+   "dark": "#59647a"
+  }
+ ],
+ "cards": [
+  {
+   "id": "penguin",
+   "deck": "critters",
+   "name": {
+    "en": "Penguin with a bow tie",
+    "sv": "Pingvin med fluga"
+   }
+  },
+  {
+   "id": "pig",
+   "deck": "critters",
+   "name": {
+    "en": "Smug pig",
+    "sv": "Nöjd gris"
+   }
+  },
+  {
+   "id": "frog",
+   "deck": "critters",
+   "name": {
+    "en": "Frog on duty",
+    "sv": "Groda i tjänst"
+   }
+  },
+  {
+   "id": "owl",
+   "deck": "critters",
+   "name": {
+    "en": "Owl at 3 a.m.",
+    "sv": "Uggla klockan 03"
+   }
+  },
+  {
+   "id": "cat",
+   "deck": "critters",
+   "name": {
+    "en": "Cat judging you",
+    "sv": "Katt som dömer dig"
+   }
+  },
+  {
+   "id": "hedgehog",
+   "deck": "critters",
+   "name": {
+    "en": "Hedgehog, unbrushed",
+    "sv": "Okammad igelkott"
+   }
+  },
+  {
+   "id": "octopus",
+   "deck": "critters",
+   "name": {
+    "en": "Octopus, eight-handed",
+    "sv": "Åttahänt bläckfisk"
+   }
+  },
+  {
+   "id": "ladybird",
+   "deck": "critters",
+   "name": {
+    "en": "Ladybird",
+    "sv": "Nyckelpiga"
+   }
+  },
+  {
+   "id": "snail",
+   "deck": "critters",
+   "name": {
+    "en": "Snail with a mortgage",
+    "sv": "Snigel med bolån"
+   }
+  },
+  {
+   "id": "goldfish",
+   "deck": "critters",
+   "name": {
+    "en": "Goldfish",
+    "sv": "Guldfisk"
+   }
+  },
+  {
+   "id": "bee",
+   "deck": "critters",
+   "name": {
+    "en": "Very busy bee",
+    "sv": "Mycket upptaget bi"
+   }
+  },
+  {
+   "id": "chick",
+   "deck": "critters",
+   "name": {
+    "en": "Freshly hatched chick",
+    "sv": "Nykläckt kyckling"
+   }
+  },
+  {
+   "id": "cinnamonbun",
+   "deck": "fika",
+   "name": {
+    "en": "Cinnamon bun",
+    "sv": "Kanelbulle"
+   }
+  },
+  {
+   "id": "semla",
+   "deck": "fika",
+   "name": {
+    "en": "Semla",
+    "sv": "Semla"
+   }
+  },
+  {
+   "id": "coffee",
+   "deck": "fika",
+   "name": {
+    "en": "Coffee, lots of it",
+    "sv": "Kaffe, mycket kaffe"
+   }
+  },
+  {
+   "id": "doughnut",
+   "deck": "fika",
+   "name": {
+    "en": "Doughnut with sprinkles",
+    "sv": "Munk med strössel"
+   }
+  },
+  {
+   "id": "strawberry",
+   "deck": "fika",
+   "name": {
+    "en": "Strawberry",
+    "sv": "Jordgubbe"
+   }
+  },
+  {
+   "id": "icecream",
+   "deck": "fika",
+   "name": {
+    "en": "Ice cream emergency",
+    "sv": "Glassnödläge"
+   }
+  },
+  {
+   "id": "burger",
+   "deck": "fika",
+   "name": {
+    "en": "Burger of regret",
+    "sv": "Ångerburgaren"
+   }
+  },
+  {
+   "id": "banana",
+   "deck": "fika",
+   "name": {
+    "en": "Banana, slightly smug",
+    "sv": "Lite mallig banan"
+   }
+  },
+  {
+   "id": "pizza",
+   "deck": "fika",
+   "name": {
+    "en": "Pizza slice",
+    "sv": "Pizzabit"
+   }
+  },
+  {
+   "id": "friedegg",
+   "deck": "fika",
+   "name": {
+    "en": "Fried egg",
+    "sv": "Stekt ägg"
+   }
+  },
+  {
+   "id": "cupcake",
+   "deck": "fika",
+   "name": {
+    "en": "Cupcake",
+    "sv": "Muffins"
+   }
+  },
+  {
+   "id": "shrimpsandwich",
+   "deck": "fika",
+   "name": {
+    "en": "Shrimp sandwich",
+    "sv": "Räkmacka"
+   }
+  },
+  {
+   "id": "duck",
+   "deck": "toys",
+   "name": {
+    "en": "Rubber duck",
+    "sv": "Badanka"
+   }
+  },
+  {
+   "id": "teddy",
+   "deck": "toys",
+   "name": {
+    "en": "Teddy bear",
+    "sv": "Nalle"
+   }
+  },
+  {
+   "id": "blocks",
+   "deck": "toys",
+   "name": {
+    "en": "Building blocks",
+    "sv": "Byggklossar"
+   }
+  },
+  {
+   "id": "ball_toy",
+   "deck": "toys",
+   "name": {
+    "en": "Beach-proof ball",
+    "sv": "Badboll"
+   }
+  },
+  {
+   "id": "spintop",
+   "deck": "toys",
+   "name": {
+    "en": "Spinning top",
+    "sv": "Snurra"
+   }
+  },
+  {
+   "id": "train",
+   "deck": "toys",
+   "name": {
+    "en": "Choo-choo train",
+    "sv": "Tuff-tuff-tåg"
+   }
+  },
+  {
+   "id": "robot",
+   "deck": "toys",
+   "name": {
+    "en": "Tin robot",
+    "sv": "Plåtrobot"
+   }
+  },
+  {
+   "id": "rocket",
+   "deck": "toys",
+   "name": {
+    "en": "Rocket",
+    "sv": "Raket"
+   }
+  },
+  {
+   "id": "crayons",
+   "deck": "toys",
+   "name": {
+    "en": "Crayons",
+    "sv": "Kritor"
+   }
+  },
+  {
+   "id": "jackbox",
+   "deck": "toys",
+   "name": {
+    "en": "Jack-in-the-box",
+    "sv": "Gubben i lådan"
+   }
+  },
+  {
+   "id": "xylophone",
+   "deck": "toys",
+   "name": {
+    "en": "Xylophone",
+    "sv": "Xylofon"
+   }
+  },
+  {
+   "id": "kite",
+   "deck": "toys",
+   "name": {
+    "en": "Kite",
+    "sv": "Drake"
+   }
+  },
+  {
+   "id": "gnome",
+   "deck": "garden",
+   "name": {
+    "en": "Garden gnome",
+    "sv": "Trädgårdstomte"
+   }
+  },
+  {
+   "id": "wateringcan",
+   "deck": "garden",
+   "name": {
+    "en": "Watering can",
+    "sv": "Vattenkanna"
+   }
+  },
+  {
+   "id": "sunflower",
+   "deck": "garden",
+   "name": {
+    "en": "Sunflower",
+    "sv": "Solros"
+   }
+  },
+  {
+   "id": "cactus",
+   "deck": "garden",
+   "name": {
+    "en": "Hug-me cactus",
+    "sv": "Kramgo kaktus"
+   }
+  },
+  {
+   "id": "mushroom",
+   "deck": "garden",
+   "name": {
+    "en": "Suspicious mushroom",
+    "sv": "Misstänkt svamp"
+   }
+  },
+  {
+   "id": "carrot",
+   "deck": "garden",
+   "name": {
+    "en": "Carrot (it saw you)",
+    "sv": "Morot (den såg dig)"
+   }
+  },
+  {
+   "id": "tulip",
+   "deck": "garden",
+   "name": {
+    "en": "Tulip",
+    "sv": "Tulpan"
+   }
+  },
+  {
+   "id": "birdhouse",
+   "deck": "garden",
+   "name": {
+    "en": "Birdhouse",
+    "sv": "Fågelholk"
+   }
+  },
+  {
+   "id": "pumpkin",
+   "deck": "garden",
+   "name": {
+    "en": "Pumpkin",
+    "sv": "Pumpa"
+   }
+  },
+  {
+   "id": "apple",
+   "deck": "garden",
+   "name": {
+    "en": "Apple with a tenant",
+    "sv": "Äpple med hyresgäst"
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "deck": "garden",
+   "name": {
+    "en": "Wheelbarrow",
+    "sv": "Skottkärra"
+   }
+  },
+  {
+   "id": "boots",
+   "deck": "garden",
+   "name": {
+    "en": "Rubber boots",
+    "sv": "Gummistövlar"
+   }
+  },
+  {
+   "id": "discoball",
+   "deck": "club",
+   "name": {
+    "en": "Disco ball",
+    "sv": "Discokula"
+   }
+  },
+  {
+   "id": "guitar",
+   "deck": "club",
+   "name": {
+    "en": "Electric guitar",
+    "sv": "Elgitarr"
+   }
+  },
+  {
+   "id": "microphone",
+   "deck": "club",
+   "name": {
+    "en": "Microphone",
+    "sv": "Mikrofon"
+   }
+  },
+  {
+   "id": "vinyl",
+   "deck": "club",
+   "name": {
+    "en": "Vinyl record",
+    "sv": "Vinylskiva"
+   }
+  },
+  {
+   "id": "headphones",
+   "deck": "club",
+   "name": {
+    "en": "Headphones",
+    "sv": "Hörlurar"
+   }
+  },
+  {
+   "id": "boombox",
+   "deck": "club",
+   "name": {
+    "en": "Boombox",
+    "sv": "Bergsprängare"
+   }
+  },
+  {
+   "id": "trumpet",
+   "deck": "club",
+   "name": {
+    "en": "Trumpet",
+    "sv": "Trumpet"
+   }
+  },
+  {
+   "id": "drum",
+   "deck": "club",
+   "name": {
+    "en": "Drum kit, one drum",
+    "sv": "Trumset, en trumma"
+   }
+  },
+  {
+   "id": "cassette",
+   "deck": "club",
+   "name": {
+    "en": "Mixtape",
+    "sv": "Blandband"
+   }
+  },
+  {
+   "id": "platformshoe",
+   "deck": "club",
+   "name": {
+    "en": "Platform shoe",
+    "sv": "Platåsko"
+   }
+  },
+  {
+   "id": "cocktail",
+   "deck": "club",
+   "name": {
+    "en": "Fancy drink",
+    "sv": "Paraplydrink"
+   }
+  },
+  {
+   "id": "maracas",
+   "deck": "club",
+   "name": {
+    "en": "Maracas",
+    "sv": "Maracas"
+   }
+  },
+  {
+   "id": "palm",
+   "deck": "beach",
+   "name": {
+    "en": "Palm tree",
+    "sv": "Palm"
+   }
+  },
+  {
+   "id": "crab",
+   "deck": "beach",
+   "name": {
+    "en": "Crab doing push-ups",
+    "sv": "Krabba som gör armhävningar"
+   }
+  },
+  {
+   "id": "starfish",
+   "deck": "beach",
+   "name": {
+    "en": "Starfish",
+    "sv": "Sjöstjärna"
+   }
+  },
+  {
+   "id": "bucket",
+   "deck": "beach",
+   "name": {
+    "en": "Bucket and spade",
+    "sv": "Hink och spade"
+   }
+  },
+  {
+   "id": "sunglasses",
+   "deck": "beach",
+   "name": {
+    "en": "Sunglasses",
+    "sv": "Solglasögon"
+   }
+  },
+  {
+   "id": "surfboard",
+   "deck": "beach",
+   "name": {
+    "en": "Surfboard",
+    "sv": "Surfbräda"
+   }
+  },
+  {
+   "id": "seashell",
+   "deck": "beach",
+   "name": {
+    "en": "Seashell",
+    "sv": "Snäcka"
+   }
+  },
+  {
+   "id": "sailboat",
+   "deck": "beach",
+   "name": {
+    "en": "Sailing boat",
+    "sv": "Segelbåt"
+   }
+  },
+  {
+   "id": "flipflops",
+   "deck": "beach",
+   "name": {
+    "en": "Flip-flops",
+    "sv": "Flipflops"
+   }
+  },
+  {
+   "id": "lighthouse",
+   "deck": "beach",
+   "name": {
+    "en": "Lighthouse",
+    "sv": "Fyr"
+   }
+  },
+  {
+   "id": "seagull",
+   "deck": "beach",
+   "name": {
+    "en": "Seagull, chip thief",
+    "sv": "Fiskmås, pommestjuv"
+   }
+  },
+  {
+   "id": "parasol",
+   "deck": "beach",
+   "name": {
+    "en": "Parasol",
+    "sv": "Parasoll"
+   }
+  },
+  {
+   "id": "tv",
+   "deck": "home",
+   "name": {
+    "en": "Television, 3 channels",
+    "sv": "Teve med 3 kanaler"
+   }
+  },
+  {
+   "id": "armchair",
+   "deck": "home",
+   "name": {
+    "en": "Granny's armchair",
+    "sv": "Farmors fåtölj"
+   }
+  },
+  {
+   "id": "alarmclock",
+   "deck": "home",
+   "name": {
+    "en": "Alarm clock",
+    "sv": "Väckarklocka"
+   }
+  },
+  {
+   "id": "teapot",
+   "deck": "home",
+   "name": {
+    "en": "Teapot",
+    "sv": "Tekanna"
+   }
+  },
+  {
+   "id": "sock",
+   "deck": "home",
+   "name": {
+    "en": "The lost sock",
+    "sv": "Den borttappade strumpan"
+   }
+  },
+  {
+   "id": "toiletroll",
+   "deck": "home",
+   "name": {
+    "en": "Toilet paper, precious",
+    "sv": "Dyrbart toapapper"
+   }
+  },
+  {
+   "id": "lightbulb",
+   "deck": "home",
+   "name": {
+    "en": "Bright idea",
+    "sv": "Ljus idé"
+   }
+  },
+  {
+   "id": "book",
+   "deck": "home",
+   "name": {
+    "en": "Book nobody finished",
+    "sv": "Boken ingen läst klart"
+   }
+  },
+  {
+   "id": "key",
+   "deck": "home",
+   "name": {
+    "en": "Mystery key",
+    "sv": "Mystisk nyckel"
+   }
+  },
+  {
+   "id": "lavalamp",
+   "deck": "home",
+   "name": {
+    "en": "Lava lamp",
+    "sv": "Lavalampa"
+   }
+  },
+  {
+   "id": "plant",
+   "deck": "home",
+   "name": {
+    "en": "House plant (alive?)",
+    "sv": "Krukväxt (lever den?)"
+   }
+  },
+  {
+   "id": "plunger",
+   "deck": "home",
+   "name": {
+    "en": "Plunger, golden",
+    "sv": "Vaskrensare i guld"
+   }
+  },
+  {
+   "id": "dalahorse",
+   "deck": "sweden",
+   "name": {
+    "en": "Dala horse",
+    "sv": "Dalahäst"
+   }
+  },
+  {
+   "id": "moose",
+   "deck": "sweden",
+   "name": {
+    "en": "Moose, unimpressed",
+    "sv": "Oimponerad älg"
+   }
+  },
+  {
+   "id": "cottage",
+   "deck": "sweden",
+   "name": {
+    "en": "Red cottage",
+    "sv": "Röd stuga"
+   }
+  },
+  {
+   "id": "vikinghelmet",
+   "deck": "sweden",
+   "name": {
+    "en": "Viking helmet (wrong)",
+    "sv": "Vikingahjälm (fel)"
+   }
+  },
+  {
+   "id": "crayfish",
+   "deck": "sweden",
+   "name": {
+    "en": "Crayfish party",
+    "sv": "Kräftskiva"
+   }
+  },
+  {
+   "id": "maypole",
+   "deck": "sweden",
+   "name": {
+    "en": "Maypole",
+    "sv": "Midsommarstång"
+   }
+  },
+  {
+   "id": "surstromming",
+   "deck": "sweden",
+   "name": {
+    "en": "Fermented herring. Run.",
+    "sv": "Surströmming. Spring."
+   }
+  },
+  {
+   "id": "meatballs",
+   "deck": "sweden",
+   "name": {
+    "en": "Meatballs, exactly 7",
+    "sv": "Köttbullar, exakt 7"
+   }
+  },
+  {
+   "id": "candy",
+   "deck": "sweden",
+   "name": {
+    "en": "Pick & mix candy",
+    "sv": "Lösgodis"
+   }
+  },
+  {
+   "id": "porridge",
+   "deck": "sweden",
+   "name": {
+    "en": "Santa's porridge",
+    "sv": "Tomtegröt"
+   }
+  },
+  {
+   "id": "candlearch",
+   "deck": "sweden",
+   "name": {
+    "en": "Candle arch",
+    "sv": "Adventsljusstake"
+   }
+  },
+  {
+   "id": "knithat",
+   "deck": "sweden",
+   "name": {
+    "en": "Knitted hat",
+    "sv": "Stickad mössa"
+   }
+  },
+  {
+   "id": "saturn",
+   "deck": "space",
+   "name": {
+    "en": "Saturn, showing off",
+    "sv": "Saturnus som skryter"
+   }
+  },
+  {
+   "id": "ufo",
+   "deck": "space",
+   "name": {
+    "en": "UFO on lunch break",
+    "sv": "UFO på lunch"
+   }
+  },
+  {
+   "id": "alien",
+   "deck": "space",
+   "name": {
+    "en": "Alien tourist",
+    "sv": "Utomjordisk turist"
+   }
+  },
+  {
+   "id": "astronaut",
+   "deck": "space",
+   "name": {
+    "en": "Astronaut helmet",
+    "sv": "Astronauthjälm"
+   }
+  },
+  {
+   "id": "moon",
+   "deck": "space",
+   "name": {
+    "en": "Sleepy moon",
+    "sv": "Sömnig måne"
+   }
+  },
+  {
+   "id": "sunny",
+   "deck": "space",
+   "name": {
+    "en": "Sun on holiday",
+    "sv": "Sol på semester"
+   }
+  },
+  {
+   "id": "raygun",
+   "deck": "space",
+   "name": {
+    "en": "Ray gun",
+    "sv": "Strålpistol"
+   }
+  },
+  {
+   "id": "telescope",
+   "deck": "space",
+   "name": {
+    "en": "Telescope",
+    "sv": "Teleskop"
+   }
+  },
+  {
+   "id": "comet",
+   "deck": "space",
+   "name": {
+    "en": "Shooting star",
+    "sv": "Stjärnfall"
+   }
+  },
+  {
+   "id": "satellite",
+   "deck": "space",
+   "name": {
+    "en": "Satellite",
+    "sv": "Satellit"
+   }
+  },
+  {
+   "id": "spacecat",
+   "deck": "space",
+   "name": {
+    "en": "Space cat",
+    "sv": "Rymdkatt"
+   }
+  },
+  {
+   "id": "blackhole",
+   "deck": "space",
+   "name": {
+    "en": "Black hole (it's hungry)",
+    "sv": "Svart hål (det är hungrigt)"
+   }
+  },
+  {
+   "id": "sportscar",
+   "deck": "cars",
+   "name": {
+    "en": "Sports car",
+    "sv": "Sportbil"
+   }
+  },
+  {
+   "id": "estatecar",
+   "deck": "cars",
+   "name": {
+    "en": "Estate car",
+    "sv": "Herrgårdsvagn"
+   }
+  },
+  {
+   "id": "hatchback",
+   "deck": "cars",
+   "name": {
+    "en": "Small hatchback",
+    "sv": "Småbil"
+   }
+  },
+  {
+   "id": "offroader",
+   "deck": "cars",
+   "name": {
+    "en": "Off-roader",
+    "sv": "Terrängbil"
+   }
+  },
+  {
+   "id": "classicround",
+   "deck": "cars",
+   "name": {
+    "en": "Classic rounded car",
+    "sv": "Klassisk bubbla"
+   }
+  },
+  {
+   "id": "convertible",
+   "deck": "cars",
+   "name": {
+    "en": "Convertible",
+    "sv": "Cabriolet"
+   }
+  },
+  {
+   "id": "pickup",
+   "deck": "cars",
+   "name": {
+    "en": "Pickup",
+    "sv": "Pickup"
+   }
+  },
+  {
+   "id": "campervan",
+   "deck": "cars",
+   "name": {
+    "en": "Camper van",
+    "sv": "Husbil"
+   }
+  },
+  {
+   "id": "racecar",
+   "deck": "cars",
+   "name": {
+    "en": "Racing car",
+    "sv": "Formelbil"
+   }
+  },
+  {
+   "id": "electriccar",
+   "deck": "cars",
+   "name": {
+    "en": "Electric saloon",
+    "sv": "Elbil"
+   }
+  },
+  {
+   "id": "taxi",
+   "deck": "cars",
+   "name": {
+    "en": "Taxi",
+    "sv": "Taxi"
+   }
+  },
+  {
+   "id": "limousine",
+   "deck": "cars",
+   "name": {
+    "en": "Limousine",
+    "sv": "Limousin"
+   }
+  },
+  {
+   "id": "roadbike",
+   "deck": "bikes",
+   "name": {
+    "en": "Road bike",
+    "sv": "Racercykel"
+   }
+  },
+  {
+   "id": "mountainbike",
+   "deck": "bikes",
+   "name": {
+    "en": "Mountain bike",
+    "sv": "Mountainbike"
+   }
+  },
+  {
+   "id": "citybike",
+   "deck": "bikes",
+   "name": {
+    "en": "City bike with basket",
+    "sv": "Stadscykel med korg"
+   }
+  },
+  {
+   "id": "bmx",
+   "deck": "bikes",
+   "name": {
+    "en": "BMX",
+    "sv": "BMX"
+   }
+  },
+  {
+   "id": "pennyfarthing",
+   "deck": "bikes",
+   "name": {
+    "en": "Penny-farthing",
+    "sv": "Höghjuling"
+   }
+  },
+  {
+   "id": "cargobike",
+   "deck": "bikes",
+   "name": {
+    "en": "Cargo bike",
+    "sv": "Lådcykel"
+   }
+  },
+  {
+   "id": "motorcycle",
+   "deck": "bikes",
+   "name": {
+    "en": "Motorcycle",
+    "sv": "Motorcykel"
+   }
+  },
+  {
+   "id": "vespa",
+   "deck": "bikes",
+   "name": {
+    "en": "Scooter",
+    "sv": "Vespa"
+   }
+  },
+  {
+   "id": "escooter",
+   "deck": "bikes",
+   "name": {
+    "en": "Kick scooter",
+    "sv": "Elsparkcykel"
+   }
+  },
+  {
+   "id": "tandem",
+   "deck": "bikes",
+   "name": {
+    "en": "Tandem",
+    "sv": "Tandemcykel"
+   }
+  },
+  {
+   "id": "foldingbike",
+   "deck": "bikes",
+   "name": {
+    "en": "Folding bike",
+    "sv": "Hopfällbar cykel"
+   }
+  },
+  {
+   "id": "shirt",
+   "deck": "clothes",
+   "name": {
+    "en": "White shirt",
+    "sv": "Vit skjorta"
+   }
+  },
+  {
+   "id": "suitjacket",
+   "deck": "clothes",
+   "name": {
+    "en": "Suit jacket",
+    "sv": "Kavaj"
+   }
+  },
+  {
+   "id": "jeans",
+   "deck": "clothes",
+   "name": {
+    "en": "Jeans",
+    "sv": "Jeans"
+   }
+  },
+  {
+   "id": "dress",
+   "deck": "clothes",
+   "name": {
+    "en": "Red dress",
+    "sv": "Röd klänning"
+   }
+  },
+  {
+   "id": "trainers",
+   "deck": "clothes",
+   "name": {
+    "en": "Trainers",
+    "sv": "Gympaskor"
+   }
+  },
+  {
+   "id": "heels",
+   "deck": "clothes",
+   "name": {
+    "en": "High heels",
+    "sv": "Högklackat"
+   }
+  },
+  {
+   "id": "fedora",
+   "deck": "clothes",
+   "name": {
+    "en": "Felt hat",
+    "sv": "Filthatt"
+   }
+  },
+  {
+   "id": "handbag",
+   "deck": "clothes",
+   "name": {
+    "en": "Handbag",
+    "sv": "Handväska"
+   }
+  },
+  {
+   "id": "jumper",
+   "deck": "clothes",
+   "name": {
+    "en": "Wool jumper",
+    "sv": "Stickad tröja"
+   }
+  },
+  {
+   "id": "gloves",
+   "deck": "clothes",
+   "name": {
+    "en": "Leather gloves",
+    "sv": "Skinnhandskar"
+   }
+  },
+  {
+   "id": "wristwatch",
+   "deck": "clothes",
+   "name": {
+    "en": "Wristwatch",
+    "sv": "Armbandsur"
+   }
+  },
+  {
+   "id": "umbrella",
+   "deck": "clothes",
+   "name": {
+    "en": "Umbrella",
+    "sv": "Paraply"
+   }
+  },
+  {
+   "id": "belt",
+   "deck": "clothes",
+   "name": {
+    "en": "Leather belt",
+    "sv": "Skärp"
+   }
+  },
+  {
+   "id": "bus",
+   "deck": "vehicles",
+   "name": {
+    "en": "City bus",
+    "sv": "Stadsbuss"
+   }
+  },
+  {
+   "id": "lorry",
+   "deck": "vehicles",
+   "name": {
+    "en": "Lorry",
+    "sv": "Lastbil"
+   }
+  },
+  {
+   "id": "tractor",
+   "deck": "vehicles",
+   "name": {
+    "en": "Tractor",
+    "sv": "Traktor"
+   }
+  },
+  {
+   "id": "fireengine",
+   "deck": "vehicles",
+   "name": {
+    "en": "Fire engine",
+    "sv": "Brandbil"
+   }
+  },
+  {
+   "id": "aeroplane",
+   "deck": "vehicles",
+   "name": {
+    "en": "Aeroplane",
+    "sv": "Flygplan"
+   }
+  },
+  {
+   "id": "helicopter",
+   "deck": "vehicles",
+   "name": {
+    "en": "Helicopter",
+    "sv": "Helikopter"
+   }
+  },
+  {
+   "id": "balloon",
+   "deck": "vehicles",
+   "name": {
+    "en": "Hot-air balloon",
+    "sv": "Luftballong"
+   }
+  },
+  {
+   "id": "tram",
+   "deck": "vehicles",
+   "name": {
+    "en": "Tram",
+    "sv": "Spårvagn"
+   }
+  },
+  {
+   "id": "excavator",
+   "deck": "vehicles",
+   "name": {
+    "en": "Excavator",
+    "sv": "Grävmaskin"
+   }
+  },
+  {
+   "id": "containership",
+   "deck": "vehicles",
+   "name": {
+    "en": "Container ship",
+    "sv": "Containerfartyg"
+   }
+  },
+  {
+   "id": "expresstrain",
+   "deck": "vehicles",
+   "name": {
+    "en": "Express train",
+    "sv": "Snabbtåg"
+   }
+  },
+  {
+   "id": "yacht",
+   "deck": "vehicles",
+   "name": {
+    "en": "Motor yacht",
+    "sv": "Motorbåt"
+   }
+  },
+  {
+   "id": "football",
+   "deck": "sports",
+   "name": {
+    "en": "Football",
+    "sv": "Fotboll"
+   }
+  },
+  {
+   "id": "basketball",
+   "deck": "sports",
+   "name": {
+    "en": "Basketball",
+    "sv": "Basketboll"
+   }
+  },
+  {
+   "id": "tennis",
+   "deck": "sports",
+   "name": {
+    "en": "Tennis",
+    "sv": "Tennis"
+   }
+  },
+  {
+   "id": "golf",
+   "deck": "sports",
+   "name": {
+    "en": "Golf",
+    "sv": "Golf"
+   }
+  },
+  {
+   "id": "icehockey",
+   "deck": "sports",
+   "name": {
+    "en": "Ice hockey",
+    "sv": "Ishockey"
+   }
+  },
+  {
+   "id": "boxinggloves",
+   "deck": "sports",
+   "name": {
+    "en": "Boxing gloves",
+    "sv": "Boxhandskar"
+   }
+  },
+  {
+   "id": "dumbbells",
+   "deck": "sports",
+   "name": {
+    "en": "Dumbbells",
+    "sv": "Hantlar"
+   }
+  },
+  {
+   "id": "iceskate",
+   "deck": "sports",
+   "name": {
+    "en": "Ice skate",
+    "sv": "Skridsko"
+   }
+  },
+  {
+   "id": "bowling",
+   "deck": "sports",
+   "name": {
+    "en": "Bowling",
+    "sv": "Bowling"
+   }
+  },
+  {
+   "id": "trophy",
+   "deck": "sports",
+   "name": {
+    "en": "Trophy",
+    "sv": "Pokal"
+   }
+  },
+  {
+   "id": "skis",
+   "deck": "sports",
+   "name": {
+    "en": "Skis",
+    "sv": "Skidor"
+   }
+  },
+  {
+   "id": "dartboard",
+   "deck": "sports",
+   "name": {
+    "en": "Dartboard",
+    "sv": "Darttavla"
+   }
+  },
+  {
+   "id": "winecheese",
+   "deck": "dining",
+   "name": {
+    "en": "Wine and cheese",
+    "sv": "Vin och ost"
+   }
+  },
+  {
+   "id": "steak",
+   "deck": "dining",
+   "name": {
+    "en": "Steak",
+    "sv": "Biff"
+   }
+  },
+  {
+   "id": "sushi",
+   "deck": "dining",
+   "name": {
+    "en": "Sushi",
+    "sv": "Sushi"
+   }
+  },
+  {
+   "id": "croissant",
+   "deck": "dining",
+   "name": {
+    "en": "Croissant",
+    "sv": "Croissant"
+   }
+  },
+  {
+   "id": "spaghetti",
+   "deck": "dining",
+   "name": {
+    "en": "Spaghetti",
+    "sv": "Spaghetti"
+   }
+  },
+  {
+   "id": "beer",
+   "deck": "dining",
+   "name": {
+    "en": "Glass of beer",
+    "sv": "Öl"
+   }
+  },
+  {
+   "id": "bread",
+   "deck": "dining",
+   "name": {
+    "en": "Loaf of bread",
+    "sv": "Brödlimpa"
+   }
+  },
+  {
+   "id": "lobster",
+   "deck": "dining",
+   "name": {
+    "en": "Lobster",
+    "sv": "Hummer"
+   }
+  },
+  {
+   "id": "avocado",
+   "deck": "dining",
+   "name": {
+    "en": "Avocado",
+    "sv": "Avokado"
+   }
+  },
+  {
+   "id": "espresso",
+   "deck": "dining",
+   "name": {
+    "en": "Espresso",
+    "sv": "Espresso"
+   }
+  },
+  {
+   "id": "salad",
+   "deck": "dining",
+   "name": {
+    "en": "Garden salad",
+    "sv": "Sallad"
+   }
+  },
+  {
+   "id": "martini",
+   "deck": "dining",
+   "name": {
+    "en": "Dry martini",
+    "sv": "Dry martini"
+   }
+  },
+  {
+   "id": "retriever",
+   "deck": "pets",
+   "name": {
+    "en": "Golden retriever",
+    "sv": "Golden retriever"
+   }
+  },
+  {
+   "id": "husky",
+   "deck": "pets",
+   "name": {
+    "en": "Husky",
+    "sv": "Husky"
+   }
+  },
+  {
+   "id": "dachshund",
+   "deck": "pets",
+   "name": {
+    "en": "Dachshund",
+    "sv": "Tax"
+   }
+  },
+  {
+   "id": "blackcat",
+   "deck": "pets",
+   "name": {
+    "en": "Black cat",
+    "sv": "Svart katt"
+   }
+  },
+  {
+   "id": "siamese",
+   "deck": "pets",
+   "name": {
+    "en": "Siamese cat",
+    "sv": "Siameskatt"
+   }
+  },
+  {
+   "id": "rabbit",
+   "deck": "pets",
+   "name": {
+    "en": "Rabbit",
+    "sv": "Kanin"
+   }
+  },
+  {
+   "id": "parrot",
+   "deck": "pets",
+   "name": {
+    "en": "Parrot",
+    "sv": "Papegoja"
+   }
+  },
+  {
+   "id": "hamster",
+   "deck": "pets",
+   "name": {
+    "en": "Hamster",
+    "sv": "Hamster"
+   }
+  },
+  {
+   "id": "tortoise",
+   "deck": "pets",
+   "name": {
+    "en": "Tortoise",
+    "sv": "Sköldpadda"
+   }
+  },
+  {
+   "id": "horse",
+   "deck": "pets",
+   "name": {
+    "en": "Horse",
+    "sv": "Häst"
+   }
+  },
+  {
+   "id": "aquarium",
+   "deck": "pets",
+   "name": {
+    "en": "Aquarium fish",
+    "sv": "Akvariefisk"
+   }
+  },
+  {
+   "id": "guineapig",
+   "deck": "pets",
+   "name": {
+    "en": "Guinea pig",
+    "sv": "Marsvin"
+   }
+  },
+  {
+   "id": "briefcase",
+   "deck": "work",
+   "name": {
+    "en": "Briefcase",
+    "sv": "Portfölj"
+   }
+  },
+  {
+   "id": "desklamp",
+   "deck": "work",
+   "name": {
+    "en": "Desk lamp",
+    "sv": "Skrivbordslampa"
+   }
+  },
+  {
+   "id": "hammer",
+   "deck": "work",
+   "name": {
+    "en": "Hammer",
+    "sv": "Hammare"
+   }
+  },
+  {
+   "id": "drill",
+   "deck": "work",
+   "name": {
+    "en": "Power drill",
+    "sv": "Borrmaskin"
+   }
+  },
+  {
+   "id": "hardhat",
+   "deck": "work",
+   "name": {
+    "en": "Hard hat",
+    "sv": "Skyddshjälm"
+   }
+  },
+  {
+   "id": "calculator",
+   "deck": "work",
+   "name": {
+    "en": "Calculator",
+    "sv": "Miniräknare"
+   }
+  },
+  {
+   "id": "fountainpen",
+   "deck": "work",
+   "name": {
+    "en": "Fountain pen",
+    "sv": "Reservoarpenna"
+   }
+  },
+  {
+   "id": "stethoscope",
+   "deck": "work",
+   "name": {
+    "en": "Stethoscope",
+    "sv": "Stetoskop"
+   }
+  },
+  {
+   "id": "officechair",
+   "deck": "work",
+   "name": {
+    "en": "Office chair",
+    "sv": "Kontorsstol"
+   }
+  },
+  {
+   "id": "scissors",
+   "deck": "work",
+   "name": {
+    "en": "Scissors",
+    "sv": "Sax"
+   }
+  },
+  {
+   "id": "toolbox",
+   "deck": "work",
+   "name": {
+    "en": "Toolbox",
+    "sv": "Verktygslåda"
+   }
+  },
+  {
+   "id": "tapemeasure",
+   "deck": "work",
+   "name": {
+    "en": "Tape measure",
+    "sv": "Måttband"
+   }
+  },
+  {
+   "id": "laptop",
+   "deck": "tech",
+   "name": {
+    "en": "Laptop",
+    "sv": "Bärbar dator"
+   }
+  },
+  {
+   "id": "smartphone",
+   "deck": "tech",
+   "name": {
+    "en": "Smartphone",
+    "sv": "Smartphone"
+   }
+  },
+  {
+   "id": "desktop",
+   "deck": "tech",
+   "name": {
+    "en": "Desktop computer",
+    "sv": "Stationär dator"
+   }
+  },
+  {
+   "id": "mouse",
+   "deck": "tech",
+   "name": {
+    "en": "Computer mouse",
+    "sv": "Datormus"
+   }
+  },
+  {
+   "id": "camera_",
+   "deck": "tech",
+   "name": {
+    "en": "Digital camera",
+    "sv": "Kamera"
+   }
+  },
+  {
+   "id": "gamepad",
+   "deck": "tech",
+   "name": {
+    "en": "Game controller",
+    "sv": "Spelkontroll"
+   }
+  },
+  {
+   "id": "smartwatch",
+   "deck": "tech",
+   "name": {
+    "en": "Smartwatch",
+    "sv": "Smartklocka"
+   }
+  },
+  {
+   "id": "rotaryphone",
+   "deck": "tech",
+   "name": {
+    "en": "Rotary telephone",
+    "sv": "Snurrtelefon"
+   }
+  },
+  {
+   "id": "printer",
+   "deck": "tech",
+   "name": {
+    "en": "Printer",
+    "sv": "Skrivare"
+   }
+  },
+  {
+   "id": "router",
+   "deck": "tech",
+   "name": {
+    "en": "Wireless router",
+    "sv": "Router"
+   }
+  },
+  {
+   "id": "tablet",
+   "deck": "tech",
+   "name": {
+    "en": "Tablet",
+    "sv": "Surfplatta"
+   }
+  },
+  {
+   "id": "microchip",
+   "deck": "tech",
+   "name": {
+    "en": "Microchip",
+    "sv": "Mikrochip"
+   }
+  }
+ ]
+}

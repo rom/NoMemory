@@ -1,0 +1,10 @@
+/bin/
+/data/
+/tls/
+/nomemory
+__pycache__/
+*.pyc
+*.log
+/deploy/selinux/tmp/
+/deploy/selinux/*.pp
+node_modules/
