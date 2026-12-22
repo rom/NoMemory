@@ -1,0 +1,70 @@
+# SELinux policy module for NoMemory.
+# Build & install: deploy/selinux/build.sh   (needs selinux-policy-devel)
+# Adapted from github.com/rom/arcadelauncher (GPL-3.0).
+#
+# nomemory_t may listen on its port, read its configuration and certificate
+# and write its own data. It cannot execute anything or connect anywhere.
+policy_module(nomemory, 1.0.0)
+
+gen_require(`
+	type bin_t, shell_exec_t;
+')
+
+type nomemory_t;
+type nomemory_exec_t;
+init_daemon_domain(nomemory_t, nomemory_exec_t)
+
+type nomemory_etc_t;
+files_config_file(nomemory_etc_t)
+
+type nomemory_cert_t;
+files_type(nomemory_cert_t)
+
+type nomemory_var_lib_t;
+files_type(nomemory_var_lib_t)
+
+type nomemory_unit_file_t;
+systemd_unit_file(nomemory_unit_file_t)
+
+# other ports than 80, 443 and 8080:
+#   semanage port -a -t nomemory_port_t -p tcp 9000
+type nomemory_port_t;
+corenet_port(nomemory_port_t)
+
+# the unit runs with NoNewPrivileges, so systemd needs nnp_transition
+init_nnp_daemon_domain(nomemory_t)
+
+# setcap, setuid: the built-in sandbox gives privileges away
+allow nomemory_t self:process { signal_perms setcap getcap getsched };
+allow nomemory_t self:capability { net_bind_service setpcap setuid setgid };
+allow nomemory_t self:fifo_file rw_fifo_file_perms;
+allow nomemory_t self:tcp_socket create_stream_socket_perms;
+allow nomemory_t self:unix_dgram_socket create_socket_perms;
+corenet_tcp_bind_generic_node(nomemory_t)
+allow nomemory_t nomemory_port_t:tcp_socket name_bind;
+corenet_tcp_bind_http_port(nomemory_t)
+corenet_tcp_bind_http_cache_port(nomemory_t)
+
+list_dirs_pattern(nomemory_t, nomemory_etc_t, nomemory_etc_t)
+read_files_pattern(nomemory_t, nomemory_etc_t, nomemory_etc_t)
+list_dirs_pattern(nomemory_t, nomemory_cert_t, nomemory_cert_t)
+read_files_pattern(nomemory_t, nomemory_cert_t, nomemory_cert_t)
+read_lnk_files_pattern(nomemory_t, nomemory_cert_t, nomemory_cert_t)
+manage_dirs_pattern(nomemory_t, nomemory_var_lib_t, nomemory_var_lib_t)
+manage_files_pattern(nomemory_t, nomemory_var_lib_t, nomemory_var_lib_t)
+files_var_lib_filetrans(nomemory_t, nomemory_var_lib_t, { dir file })
+
+kernel_read_system_state(nomemory_t)
+kernel_read_kernel_sysctls(nomemory_t)
+kernel_read_net_sysctls(nomemory_t)
+dev_read_urand(nomemory_t)
+dev_read_sysfs(nomemory_t)
+dev_rw_null(nomemory_t)
+files_read_etc_files(nomemory_t)
+auth_read_passwd(nomemory_t)
+miscfiles_read_localization(nomemory_t)
+logging_send_syslog_msg(nomemory_t)
+
+# explicitly never: running other programs, changing its own configuration
+neverallow nomemory_t { bin_t shell_exec_t nomemory_etc_t nomemory_cert_t nomemory_var_lib_t }:file { execute execute_no_trans };
+neverallow nomemory_t { nomemory_etc_t nomemory_cert_t nomemory_exec_t }:file { write append create unlink };

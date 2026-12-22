@@ -1,0 +1,11 @@
+# Reloads NoMemory when its TLS certificate changes (e.g. after a Let's
+# Encrypt renewal). Enable with:  systemctl enable --now nomemory-certs-reload.path
+[Unit]
+Description=Watch the NoMemory TLS certificate for changes
+
+[Path]
+PathChanged=/etc/nomemory/tls/fullchain.pem
+Unit=nomemory-certs-reload.service
+
+[Install]
+WantedBy=multi-user.target
