@@ -4,6 +4,7 @@ import (
 	"math/rand/v2"
 	"os"
 	"testing"
+	"time"
 )
 
 func catalog(t testing.TB) *Catalog {
@@ -228,5 +229,23 @@ func TestCleanName(t *testing.T) {
 		if got := CleanName(in); got != want {
 			t.Errorf("%q -> %q", in, got)
 		}
+	}
+}
+
+func TestPeekTime(t *testing.T) {
+	for _, c := range []struct {
+		diff         string
+		choice, want int // seconds
+	}{{"supereasy", 0, 10}, {"easy", 0, 8}, {"normal", 0, 6}, {"normal", 20, 20}, {"normal", 999, MaxPeekTime}, {"normal", -5, 6}} {
+		g := deal(t, Options{Mode: "solo", Difficulty: c.diff, Preset: "classic", PeekTime: c.choice, Players: []PlayerSpec{{Name: "a"}}}, 3)
+		if want := time.Duration(c.want)*time.Second + time.Duration(g.Groups)*120*time.Millisecond; g.Phase != PhasePeek || g.PeekFor() != want {
+			t.Errorf("%+v: %v %v", c, g.Phase, g.PeekFor())
+		}
+	}
+	if g := deal(t, Options{Mode: "solo", Difficulty: "hard", Preset: "classic", PeekTime: 20, Players: []PlayerSpec{{Name: "a"}}}, 3); g.Phase == PhasePeek {
+		t.Error("hard shows the cards")
+	}
+	if g := deal(t, Options{Mode: "campaign", Level: 1, PeekTime: 15, Players: []PlayerSpec{{Name: "a"}}}, 3); g.Opt.PeekTime != 15 {
+		t.Error("the campaign forgets the choice")
 	}
 }

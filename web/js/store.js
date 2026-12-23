@@ -10,7 +10,7 @@ export const DEFAULT_KEYS = {
 
 export const DEFAULTS = {
   lang: '', view: '2d', theme: 'candy', accent: '', back: 'swirl', backColor: '', names: true, bubbles: true,
-  music: 0.5, sfx: 0.8, voices: 0.7, mute: false, motion: 'auto', text: 1, quality: 'auto', films: true,
+  music: 0.5, sfx: 0.8, voices: 0.7, mute: false, motion: 'auto', text: 1, quality: 'auto', films: true, peek: 0, // seconds, 0 = by difficulty
   cardSize: 1, keys: DEFAULT_KEYS, players: [''], last: {}, introSeen: false,
 };
 

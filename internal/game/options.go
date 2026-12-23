@@ -3,13 +3,14 @@ package game
 import (
 	"fmt"
 	"slices"
+	"time"
 )
 
 // Difficulty decides the size of the board and what a point is worth.
 type Difficulty struct {
 	ID    string  `json:"id"`
 	Pairs int     `json:"pairs"`
-	Peek  int     `json:"peek"`  // seconds all cards are shown at the start
+	Peek  int     `json:"peek"`  // seconds all cards are shown at the start; 0 = never
 	Show  int     `json:"show"`  // milliseconds a miss stays face up
 	Mult  float64 `json:"mult"`  // score multiplier
 	Hints int     `json:"hints"` // solo and hot-seat games
@@ -20,9 +21,9 @@ type Difficulty struct {
 
 // Difficulties from super easy to insane.
 var Difficulties = []Difficulty{
-	{"supereasy", 6, 5, 1900, .5, 5, "goldie", 12, 90},
-	{"easy", 8, 4, 1600, .75, 4, "gnorman", 13, 100},
-	{"normal", 12, 3, 1400, 1, 3, "karin", 18, 150},
+	{"supereasy", 6, 10, 1900, .5, 5, "goldie", 12, 90},
+	{"easy", 8, 8, 1600, .75, 4, "gnorman", 13, 100},
+	{"normal", 12, 6, 1400, 1, 3, "karin", 18, 150},
 	{"hard", 18, 0, 1200, 1.5, 2, "gunvor", 28, 210},
 	{"superhard", 24, 0, 1000, 2, 1, "dennis", 38, 270},
 	{"insane", 30, 0, 800, 3, 0, "ella", 48, 330},
@@ -88,10 +89,14 @@ type Options struct {
 	Players    []PlayerSpec `json:"players"`
 	Level      int          `json:"level,omitempty"` // campaign
 	TurnTime   int          `json:"turnTime,omitempty"`
+	PeekTime   int          `json:"peekTime,omitempty"` // seconds all cards are shown at the start; 0 = as the difficulty says
 }
 
 // MaxPlayers around the table.
 const MaxPlayers = 6
+
+// MaxPeekTime is the longest look at the cards a player can choose, in seconds.
+const MaxPeekTime = 60
 
 // FindDifficulty returns the named difficulty, or normal.
 func FindDifficulty(id string) Difficulty {
@@ -127,9 +132,9 @@ func (o *Options) Normalize(cat *Catalog) error {
 		if len(o.Players) > 0 {
 			name = o.Players[0].Name
 		}
-		series := o.Series
+		series, peek := o.Series, o.PeekTime
 		*o = l.options(name)
-		o.Series = series
+		o.Series, o.PeekTime = series, peek
 	}
 	o.Difficulty = FindDifficulty(o.Difficulty).ID
 	if r, ok := FindPreset(o.Preset); ok {
@@ -169,7 +174,19 @@ func (o *Options) Normalize(cat *Catalog) error {
 		}
 	}
 	o.TurnTime = min(max(o.TurnTime, 0), 120)
+	o.PeekTime = min(max(o.PeekTime, 0), MaxPeekTime)
 	return nil
+}
+
+// PeekFor is how long all cards are shown at the start: the time the player
+// chose or that of the difficulty, and a little more for every pair, as it
+// takes a while to deal them.
+func (g *Game) PeekFor() time.Duration {
+	s := g.Diff.Peek
+	if g.Opt.PeekTime > 0 {
+		s = g.Opt.PeekTime
+	}
+	return time.Duration(s)*time.Second + time.Duration(g.Groups)*120*time.Millisecond
 }
 
 // CleanName removes control characters and limits the length of a name.
