@@ -27,8 +27,8 @@ function App({ meta }) {
     c.onState = (s) => { if (s === 'gone' && first) { first = false; ok(false); } };
     c.on = (v) => { v.at = performance.now(); setView(v); if (first) { first = false; setConn(c); setAt({ name: 'play', back }); ok(true); } };
   });
-  const play = async (options) => { try { return await attach(await api('api/rooms', { options }), at); } catch (e) { problem(e); return false; } };
-  const create = async (options, name, open) => { try { await attach(await api('api/rooms', { options, name, open }), at); } catch (e) { problem(e); } };
+  const play = async (options) => { try { return await attach(await api('api/rooms', { options: { peekTime: options.mode === 'demo' ? 0 : settings.peek, ...options } }), at); } catch (e) { problem(e); return false; } };
+  const create = async (options, name, open) => { try { await attach(await api('api/rooms', { options: { peekTime: settings.peek, ...options }, name, open }), at); } catch (e) { problem(e); } };
   const join = async (code, name) => { try { await attach(await api(`api/rooms/${code}/join`, { name }), { name: 'online' }); history.replaceState(null, '', location.pathname); } catch (e) { problem(e); } };
   const leave = (to = { name: 'title' }) => { S.conn?.leave(); setConn(null); setView(null); setAt(to); };
 

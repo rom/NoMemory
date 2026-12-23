@@ -36,7 +36,7 @@ Rulesets: Classic, Polite, Triplets, Words, Evil twins, Restless cards, Lives, S
 | Esc, P | Pause |
 | F | Full screen |
 
-All keys can be changed under **Settings**. A game controller works too.
+All keys can be changed under **Settings**. So can the time all cards are shown when a round starts, from 3 to 60 seconds. **Automatic** is 10, 8 or 6 seconds on the three easiest difficulties. The harder ones never show the cards. A game controller works too.
 
 ## Configuration
 

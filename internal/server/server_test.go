@@ -514,3 +514,28 @@ func TestALostSoloGameHasAResult(t *testing.T) {
 		t.Fatal(string(b))
 	}
 }
+
+func TestPeekTimeCanChangeBetweenRounds(t *testing.T) {
+	r := start(t)
+	o := solo("A")
+	o["options"].(map[string]any)["peekTime"] = 20
+	p := r.seat("/api/rooms", o)
+	look := func(round, s int) {
+		t.Helper()
+		v := p.until("the look", func(v view) bool { return v.Round == round && v.Game.Phase == game.PhasePeek })
+		if v.Game.PhaseMS < s*1000-500 || v.Game.PhaseMS > s*1000+1000 {
+			t.Fatalf("round %d: %d ms left, want about %d s", round, v.Game.PhaseMS, s)
+		}
+	}
+	look(1, 20)
+	r.clear(p)
+	if c := p.act("again", map[string]any{"peek": 30}); c != 204 {
+		t.Fatal(c)
+	}
+	look(2, 30)
+	r.clear(p)
+	if c := p.act("again", map[string]any{"peek": 0}); c != 204 {
+		t.Fatal(c)
+	}
+	look(3, 10)
+}

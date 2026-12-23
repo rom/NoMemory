@@ -282,7 +282,7 @@ func (r *room) schedule() {
 		r.phase = g.Phase
 		switch g.Phase {
 		case game.PhasePeek:
-			r.phaseEnds = now.Add(time.Duration(g.Diff.Peek)*time.Second + time.Duration(g.Groups)*60*time.Millisecond)
+			r.phaseEnds = now.Add(g.PeekFor())
 		case game.PhaseShow:
 			r.phaseEnds = now.Add(time.Duration(g.Diff.Show) * time.Millisecond)
 		}
@@ -423,6 +423,14 @@ type action struct {
 	Bot     string        `json:"bot"`
 	Open    *bool         `json:"open"`
 	Options *game.Options `json:"options"`
+	Peek    *int          `json:"peek"` // again, start: the host's choice may have changed
+}
+
+// setPeek changes how long the cards are shown when a round starts.
+func (r *room) setPeek(s *int) {
+	if s != nil {
+		r.opt.PeekTime = min(max(*s, 0), game.MaxPeekTime)
+	}
 }
 
 var emotes = []string{"wave", "laugh", "wow", "think", "cry", "love", "sleep", "chicken"}
@@ -517,11 +525,13 @@ func (r *room) act(a action) error {
 			}
 			r.opt = o
 		}
+		r.setPeek(a.Peek)
 		return r.start()
 	case "start":
 		if !host || !idle || !r.online {
 			return game.ErrNotNow
 		}
+		r.setPeek(a.Peek)
 		return r.start()
 	case "lobby": // back to the lobby after an online game
 		if !host || !idle || !r.online {
