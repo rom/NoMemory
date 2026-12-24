@@ -1,5 +1,5 @@
 // Interface texts. Every entry is [English, Swedish].
-import { settings } from './store.js';
+import { settings, serverLang } from './store.js';
 
 export const LANGS = [['en', 'English'], ['sv', 'Svenska']];
 const T = {
@@ -25,7 +25,7 @@ const T = {
   forgot: ['You had seen that one! {n}', 'Den hade du ju sett! {n}'], passed: ['Too slow! The turn moves on.', 'För långsam! Turen går vidare.'], skipped: ['{name} rests this turn', '{name} står över'], leftgame: ['{name} has left', '{name} har lämnat'], nohints: ['No hints left', 'Inga ledtrådar kvar'],
   a_bonus: ['Bonus! {n} points', 'Bonus! {n} poäng'], a_peek: ['Peek! Look quickly', 'Tjuvtitt! Titta snabbt'], a_swap: ['Shuffle! Six cards trade places', 'Blanda! Sex kort byter plats'], a_steal: ['Thief! A pair from {name}', 'Tjuv! Ett par från {name}'], a_steal0: ['A thief with nothing to steal', 'En tjuv utan något att stjäla'], a_skip: ['{name} has to rest a turn', '{name} får stå över'], a_again: ['Lucky streak! The next pair is worth more', 'Turens tid! Nästa par är värt mer'],
   act_bonus: ['BONUS', 'BONUS'], act_peek: ['PEEK', 'KIKA'], act_swap: ['SHUFFLE', 'BLANDA'], act_steal: ['THIEF', 'TJUV'], act_skip: ['REST', 'VILA'], act_again: ['LUCK', 'TUR'],
-  won: ['Cleared!', 'Klart!'], youwon: ['You won!', 'Du vann!'], wins: ['{name} wins!', '{name} vann!'], draw: ['A draw!', 'Oavgjort!'], lostlives: ['Out of lives', 'Liven tog slut'], losttime: ['Time’s up!', 'Tiden är ute!'], alone: ['Everybody else has left', 'Alla andra har lämnat'], bonus: ['Time bonus', 'Tidsbonus'], beststreak: ['Best streak', 'Längsta rad'],
+  oops: ['Oops!', 'Hoppsan!'], won: ['Cleared!', 'Klart!'], youwon: ['You won!', 'Du vann!'], wins: ['{name} wins!', '{name} vann!'], draw: ['A draw!', 'Oavgjort!'], lostlives: ['Out of lives', 'Liven tog slut'], losttime: ['Time’s up!', 'Tiden är ute!'], alone: ['Everybody else has left', 'Alla andra har lämnat'], bonus: ['Time bonus', 'Tidsbonus'], beststreak: ['Best streak', 'Längsta rad'],
   again: ['Once more', 'En gång till'], nextlevel: ['Next level', 'Nästa bana'], retry: ['Try again', 'Försök igen'], change: ['Change the game', 'Ändra spelet'], menu: ['Menu', 'Menyn'], tomap: ['The map', 'Kartan'], savescore: ['Save on the top list', 'Spara på topplistan'], place: ['Place {n} on the top list!', 'Plats {n} på topplistan!'], notop: ['Not on the top list this time', 'Inte på topplistan den här gången'],
   level: ['Level {n}', 'Bana {n}'], boss: ['Boss', 'Boss'], locked: ['Finish the level before this one first', 'Klara banan före först'], stars_n: ['{n} of {m} stars', '{n} av {m} stjärnor'], reset: ['Start the tour over', 'Börja om turnén'], resetq: ['Forget all your stars?', 'Glömma alla dina stjärnor?'],
   create: ['Start a table', 'Starta ett bord'], join: ['Join with a code', 'Gå med med en kod'], joinbtn: ['Join', 'Gå med'], code: ['Code', 'Kod'], opentables: ['Open tables', 'Öppna bord'], noopen: ['No open tables. Be the first!', 'Inga öppna bord. Bli först!'], openlist: ['Anyone may join (listed as an open table)', 'Vem som helst får vara med (syns bland öppna bord)'], sharecode: ['Tell the others this code, or send them the link', 'Berätta koden för de andra eller skicka länken'], copylink: ['Copy link', 'Kopiera länk'], copied: ['Copied!', 'Kopierad!'], waiting: ['Waiting for the host to start…', 'Väntar på att värden startar…'], needtwo: ['At least two are needed', 'Minst två behövs'], host: ['host', 'värd'], you: ['you', 'du'], addbot: ['Add a computer player', 'Lägg till en datorspelare'], tolobby: ['Back to the table', 'Till bordet'], offline: ['Connection lost, trying again…', 'Tappade kontakten, försöker igen…'], gone: ['The game is gone. It happens to the best memories.', 'Spelet är borta. Det händer de bästa minnen.'],
@@ -38,7 +38,13 @@ const T = {
   demotext: ['Demo – press any key to play', 'Demo – tryck på en tangent för att spela'], loading: ['Looking for the cards…', 'Letar efter korten…'], no3d: ['This device cannot show 3D. 2D it is!', 'Enheten kan inte visa 3D. Då blir det 2D!'], card: ['Card {n}', 'Kort {n}'], facedown: ['face down', 'med baksidan upp'], taken: ['taken', 'tagen'],
 };
 
-export const lang = () => settings.lang || (navigator.language || 'en').slice(0, 2).toLowerCase().replace(/^(?!sv).*/, 'en');
+/** The language to start in: the player's saved choice, the first of the
+ *  browser's languages the game has, the server's default, English. */
+export function firstLanguage(saved, server, wanted = navigator.languages || [navigator.language]) {
+  const known = (l) => LANGS.map((x) => x[0]).find((x) => x === String(l || '').toLowerCase().split('-')[0]);
+  return known(saved) || wanted.map(known).find(Boolean) || known(server) || 'en';
+}
+export const lang = () => firstLanguage(settings.lang, serverLang);
 const idx = () => (lang() === 'sv' ? 1 : 0);
 export const pick = (pair) => (pair ? pair[idx()] ?? pair[0] : '');
 export const text = (o) => o?.[lang()] ?? o?.en ?? '';

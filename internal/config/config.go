@@ -88,7 +88,7 @@ func (c *Config) flags(out io.Writer) *flag.FlagSet {
 	fs.IntVar(&c.RateBurst, "rate-burst", 80, "API requests an address may send at once")
 	fs.IntVar(&c.ScoresKept, "scores-kept", 10, "length of the top list per difficulty")
 	fs.DurationVar(&c.ShutdownFor, "shutdown-timeout", 3*time.Second, "`time` to finish requests at shutdown")
-	fs.StringVar(&c.Lang, "default-lang", "", "language before the player chooses: en, sv or empty for the browser's")
+	fs.StringVar(&c.Lang, "default-lang", "", "language for browsers that prefer neither: en, sv or empty (English)")
 	fs.StringVar(&c.Difficulty, "default-difficulty", "normal", "supereasy, easy, normal, hard, superhard or insane")
 	fs.StringVar(&c.Ruleset, "default-ruleset", "classic", "ruleset preselected in the menu")
 	fs.StringVar(&c.Series, "default-series", "kids", "card series preselected: kids, grownup or mix")

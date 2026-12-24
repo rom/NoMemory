@@ -12,11 +12,12 @@ export const framed = window.parent !== window;
 export function exitToLauncher() { window.parent.postMessage({ source: 'arcade-bridge', type: 'exit', game: 'nomemory', reason: 'menu' }, '*'); }
 
 const FLAGS = {
-  en: html`<svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#C8102E" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#C8102E" stroke-width="7" d="M30 0v36M0 18h60"/></svg>`,
-  sv: html`<svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#006AA7" d="M0 0h60v36H0z"/><path stroke="#FECC02" stroke-width="7.2" d="M21 0v36M0 18h60"/></svg>`,
+  en: html`<svg viewBox="0 0 60 36" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="m0 0 60 36M60 0 0 36"/><path stroke="#C8102E" stroke-width="3" d="m0 0 60 36M60 0 0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#C8102E" stroke-width="7" d="M30 0v36M0 18h60"/></svg>`,
+  sv: html`<svg viewBox="0 0 60 36" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#006AA7" d="M0 0h60v36H0z"/><path stroke="#FECC02" stroke-width="7.2" d="M21 0v36M0 18h60"/></svg>`,
 };
+/** The language switch in the top right corner (css/flags.css), there on every screen but play and films. */
 export function Flags() {
-  return html`<div class="flags" role="group" aria-label=${t('language')}>${LANGS.map(([id, name]) => html`<button key=${id} class="flag ${lang() === id ? 'on' : ''}" lang=${id} title=${name} aria-label=${name} aria-pressed=${lang() === id} onClick=${() => { sfx('click'); set({ lang: id }); }}>${FLAGS[id]}</button>`)}</div>`;
+  return html`<div id="lang-flags" role="radiogroup" aria-label="Language · Språk">${LANGS.map(([id, name]) => html`<button type="button" key=${id} role="radio" aria-checked=${lang() === id ? 'true' : 'false'} lang=${id} title=${name} aria-label=${name} onMouseDown=${(e) => e.preventDefault()} onClick=${() => { sfx('click'); set({ lang: id }); }}>${FLAGS[id]}</button>`)}</div>`;
 }
 
 const I = {
@@ -46,7 +47,7 @@ export function Modal({ title, onClose, children, kind = '', wide }) {
 }
 
 /** A full page over a scene, with a title and a way back. */
-export const Page = ({ title, onBack, children, foot, scene = 'livingroom', kind = '' }) => html`<div class="page ${kind}"><${Backdrop} scene=${scene} dim/><header class="bar"><${IconBtn} icon="back" label=${t('back')} onClick=${onBack}/><h1>${title}</h1><${Flags}/></header><main class="scroll"><div class="col">${children}</div></main>${foot && html`<footer class="foot">${foot}</footer>`}</div>`;
+export const Page = ({ title, onBack, children, foot, scene = 'livingroom', kind = '' }) => html`<div class="page ${kind}"><${Backdrop} scene=${scene} dim/><header class="bar"><${IconBtn} icon="back" label=${t('back')} onClick=${onBack}/><h1>${title}</h1></header><main class="scroll"><div class="col">${children}</div></main>${foot && html`<footer class="foot">${foot}</footer>`}</div>`;
 
 export function Backdrop({ scene, dim }) {
   const [list, setList] = useState([scene]);

@@ -29,7 +29,7 @@ git clone https://github.com/rom/NoMemory.git && cd NoMemory && make build
 ./bin/nomemory
 ```
 
-Open <http://localhost:8080> and pick a flag. To let phones and the TV in too, on a port of your choice:
+Open <http://localhost:8080> and pick a language with the flags in the top right corner. To let phones and the TV in too, on a port of your choice:
 
 ```bash
 ./bin/nomemory -listen 0.0.0.0 -port 9000

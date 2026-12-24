@@ -32,8 +32,10 @@ export function set(patch) {
   listeners.forEach((f) => f(patch));
 }
 /** Values from the server's configuration, used until the player chooses. */
+export let serverLang = '';
 export function serverDefaults(d) {
-  for (const [k, v] of Object.entries({ view: d.view, theme: d.theme, lang: d.lang })) if (v && !(k in saved)) settings[k] = v;
+  serverLang = d.lang; // only when the browser wants no language of ours: see firstLanguage
+  for (const [k, v] of Object.entries({ view: d.view, theme: d.theme })) if (v && !(k in saved)) settings[k] = v;
 }
 
 export const progress = { stars: {}, ...read(PROGRESS) };
