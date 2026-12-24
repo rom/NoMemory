@@ -1,6 +1,6 @@
 // Start: loads the server's facts, then switches between the screens.
 import { render, useEffect, useRef, useState } from '../vendor/preact-htm.js';
-import { html, Film, Modal, Btn, sillyName } from './ui.js';
+import { html, Film, Flags, Modal, Btn, sillyName } from './ui.js';
 import { t, lang } from './i18n.js';
 import { settings, set, onSettings, serverDefaults, calm } from './store.js';
 import { api, Connection } from './net.js';
@@ -67,7 +67,7 @@ function App({ meta }) {
   else if (n === 'settings') page = html`<${Settings} go=${go}/>`;
   else if (n === 'film') page = html`<${Film} name=${at.film || 'intro'} onEnd=${() => setAt({ name: 'title' })}/>`;
   else page = html`<${Title} meta=${meta} go=${go}/>`;
-  return html`${page}${err && html`<${Modal} onClose=${() => setErr(null)}><div class="center"><p>${err}</p><${Btn} kind="big" onClick=${() => setErr(null)}>${t('ok')}<//></div><//>`}`;
+  return html`${page}<${Flags}/>${err && html`<${Modal} onClose=${() => setErr(null)}><div class="center"><p>${err}</p><${Btn} kind="big" onClick=${() => setErr(null)}>${t('ok')}<//></div><//>`}`;
 }
 
 /** Follows the table until the game starts, and again after a game. */

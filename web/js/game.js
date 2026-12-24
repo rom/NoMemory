@@ -173,7 +173,7 @@ export function Game({ meta, conn, first, quit, menu, change, map, next, attract
     ${online && html`<${Emotes} list=${meta.emotes} send=${(e) => conn.act('emote', { emote: e })}/>`}
     ${net === 'lost' && html`<div class="netbar" role="alert">${t('offline')}</div>`}
     ${demo && html`<button class="demobar" onClick=${quit}>${t('demotext')}</button>`}
-    ${net === 'gone' && !result && html`<${Modal} title="Hoppsan!"><div class="center"><${Sprite} who="goldie" mood="sad"/><p>${t('gone')}</p><${Btn} kind="big" onClick=${menu}>${t('menu')}<//></div><//>`}
+    ${net === 'gone' && !result && html`<${Modal} title=${t('oops')}><div class="center"><${Sprite} who="goldie" mood="sad"/><p>${t('gone')}</p><${Btn} kind="big" onClick=${menu}>${t('menu')}<//></div><//>`}
     ${dialog === 'pause' && html`<${Modal} title=${online ? t('menu') : t('paused')} onClose=${resume}><div class="center">${!online && html`<${Sprite} who=${cast[0] || 'dennis'} mood="think"/><p>${t('pausejokes')}</p>`}<div class="stack"><${Btn} kind="big" icon="play" onClick=${resume}>${t('resume')}<//><${Btn} icon="help" onClick=${() => setDialog('help')}>${t('help')}<//><${Btn} icon="gear" onClick=${() => setDialog('settings')}>${t('settings')}<//><${Btn} icon="full" onClick=${fullscreen}>${t('fullscreen')}<//><${Btn} icon="exit" kind="ghost" sound="back" onClick=${menu}>${t('quit')}<//>${framed && html`<${Btn} icon="exit" kind="ghost" onClick=${() => { conn.leave(); exitToLauncher(); }}>${t('exit')}<//>`}</div></div><//>`}
     ${dialog === 'help' && html`<${Modal} wide title=${t('help')} onClose=${() => setDialog('pause')}><${HelpText}/><//>`}
     ${dialog === 'settings' && html`<${Modal} wide title=${t('settings')} onClose=${() => setDialog('pause')}><${SettingsForm}/><//>`}

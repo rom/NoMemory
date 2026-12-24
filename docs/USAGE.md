@@ -65,7 +65,7 @@ Every setting can be given in three ways. The first one found wins:
 
 | Setting | Default | |
 |---|---|---|
-| `default-lang` | | `en` or `sv`. Empty follows the browser. |
+| `default-lang` | | `en` or `sv`, for browsers that prefer neither. Empty means English. |
 | `default-view` | `2d` | `2d` or `3d` |
 | `default-difficulty` | `normal` | |
 | `default-ruleset` | `classic` | |
